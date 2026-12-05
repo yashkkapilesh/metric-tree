@@ -43,3 +43,9 @@ def test_viewer_is_self_contained_and_current():
 def test_viewer_script_parses():
     app = ROOT / "src" / "metric_tree" / "viewer" / "app.js"
     subprocess.run(["node", "--check", str(app)], check=True, timeout=60)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_viewer_rejects_invalid_structure_and_keeps_last_valid_view():
+    script = ROOT / "tests" / "viewer-import.cjs"
+    subprocess.run(["node", str(script)], check=True, timeout=60)

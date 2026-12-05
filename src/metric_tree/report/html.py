@@ -25,6 +25,7 @@ from .common import (
     plural,
 )
 from .mermaid import render_mermaid
+from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 
@@ -260,6 +261,7 @@ def _method() -> str:
         + "</dl>"
 
 
+@enhance_report
 def render_html(r: Report) -> str:
     figs = '<dl class="figs">' + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>"
                                          for v, k in figures(r)) + "</dl>"
