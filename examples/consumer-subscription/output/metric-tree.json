@@ -1,0 +1,2411 @@
+{
+ "tool": "metric-tree",
+ "version": "0.1.0",
+ "product": "Wordwell",
+ "sources": [
+  "product.md",
+  "events.json"
+ ],
+ "sheet": "MT-2D54",
+ "model": {
+  "id": "consumer_subscription",
+  "name": "Consumer subscription",
+  "chosen_by": "keyword score",
+  "scores": [
+   {
+    "id": "consumer_subscription",
+    "name": "Consumer subscription",
+    "score": 57.0,
+    "signals": [
+     [
+      "matching events",
+      15
+     ],
+     [
+      "annual",
+      2
+     ],
+     [
+      "learner",
+      2
+     ],
+     [
+      "learners",
+      2
+     ],
+     [
+      "lesson",
+      2
+     ],
+     [
+      "lessons",
+      2
+     ],
+     [
+      "paywall",
+      2
+     ],
+     [
+      "streak",
+      2
+     ],
+     [
+      "android",
+      1
+     ],
+     [
+      "app",
+      1
+     ],
+     [
+      "habit",
+      1
+     ],
+     [
+      "ios",
+      1
+     ],
+     [
+      "monthly",
+      1
+     ],
+     [
+      "premium",
+      1
+     ],
+     [
+      "push",
+      1
+     ],
+     [
+      "subscriber",
+      1
+     ],
+     [
+      "subscribers",
+      1
+     ],
+     [
+      "subscription",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "saas",
+    "name": "B2B SaaS",
+    "score": 9.5,
+    "signals": [
+     [
+      "matching events",
+      3
+     ],
+     [
+      "free trial",
+      1
+     ],
+     [
+      "seat",
+      1
+     ],
+     [
+      "seats",
+      1
+     ],
+     [
+      "trial",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "marketplace",
+    "name": "Marketplace",
+    "score": 1.0,
+    "signals": [
+     [
+      "matching events",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "devtool",
+    "name": "Developer tool",
+    "score": 0.5,
+    "signals": [
+     [
+      "matching events",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "ecommerce",
+    "name": "Ecommerce",
+    "score": 0.0,
+    "signals": []
+   }
+  ]
+ },
+ "finding": "Weekly engaged subscribers is 93% measurable",
+ "hero": "93%",
+ "context": "14 of 15 events in the Consumer subscription tree are logged. 1 event is in the schema but never fired. 2 logged events feed no metric.",
+ "summary": {
+  "leaves": 15,
+  "logged": 14,
+  "silent": 1,
+  "missing": 0,
+  "unchecked": 0,
+  "measurability": 0.9333,
+  "metrics": 4,
+  "drivers": 7,
+  "unmeasurable_drivers": 0,
+  "schema_events": 17,
+  "orphans": 2,
+  "features": 6,
+  "unlinked_features": 0
+ },
+ "tree": {
+  "id": "weekly_engaged_subscribers",
+  "name": "Weekly engaged subscribers",
+  "definition": "Paying subscribers who complete three or more sessions in 7 days",
+  "formula": "new subscribers + renewing subscribers, times the share who stay engaged",
+  "metrics": [
+   {
+    "id": "new_subscribers",
+    "name": "New subscribers",
+    "definition": "People who start a paid plan or a trial that converts",
+    "status": "measured",
+    "logged": 5,
+    "leaves": 5,
+    "drivers": [
+     {
+      "id": "install",
+      "name": "Installs and sign-ups",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "app_installed",
+        "status": "logged",
+        "match": "app_first_open",
+        "match_kind": "exact",
+        "count": 18200.0
+       },
+       {
+        "name": "signup_completed",
+        "status": "logged",
+        "match": "account_created",
+        "match_kind": "exact",
+        "count": 9100.0
+       }
+      ]
+     },
+     {
+      "id": "paywall",
+      "name": "Paywall conversion",
+      "status": "measured",
+      "features": [
+       "A new paywall with an annual plan first"
+      ],
+      "events": [
+       {
+        "name": "paywall_viewed",
+        "status": "logged",
+        "match": "paywall_shown",
+        "match_kind": "exact",
+        "count": 15400.0
+       },
+       {
+        "name": "trial_started",
+        "status": "logged",
+        "match": "free_trial_started",
+        "match_kind": "exact",
+        "count": 2300.0
+       },
+       {
+        "name": "subscription_started",
+        "status": "logged",
+        "match": "subscription_purchased",
+        "match_kind": "exact",
+        "count": 980.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "engagement",
+    "name": "Weekly sessions per subscriber",
+    "definition": "Sessions completed per subscriber per week",
+    "status": "measured",
+    "logged": 4,
+    "leaves": 4,
+    "drivers": [
+     {
+      "id": "content",
+      "name": "Content completion",
+      "status": "measured",
+      "features": [
+       "Offline lessons for commuters"
+      ],
+      "events": [
+       {
+        "name": "lesson_started",
+        "status": "logged",
+        "match": "lesson_started",
+        "match_kind": "exact",
+        "count": 210400.0
+       },
+       {
+        "name": "lesson_completed",
+        "status": "logged",
+        "match": "lesson_completed",
+        "match_kind": "exact",
+        "count": 171900.0
+       }
+      ]
+     },
+     {
+      "id": "habit",
+      "name": "Habit loops",
+      "status": "measured",
+      "features": [
+       "Streak freeze so a missed day does not break a habit",
+       "Smarter push reminders timed to when each learner usually practises"
+      ],
+      "events": [
+       {
+        "name": "streak_extended",
+        "status": "logged",
+        "match": "streak_extended",
+        "match_kind": "exact",
+        "count": 98200.0
+       },
+       {
+        "name": "reminder_opened",
+        "status": "logged",
+        "match": "push_opened",
+        "match_kind": "exact",
+        "count": 12400.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "retention",
+    "name": "Renewal rate",
+    "definition": "Share of subscribers who renew at the end of each period",
+    "status": "partly measured",
+    "logged": 3,
+    "leaves": 4,
+    "drivers": [
+     {
+      "id": "renewal",
+      "name": "Renewals",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "subscription_renewed",
+        "status": "logged",
+        "match": "subscription_renewed",
+        "match_kind": "exact",
+        "count": 3020.0
+       },
+       {
+        "name": "trial_converted",
+        "status": "logged",
+        "match": "trial_converted",
+        "match_kind": "exact",
+        "count": 870.0
+       }
+      ]
+     },
+     {
+      "id": "cancellation",
+      "name": "Cancellations and billing",
+      "status": "partly measured",
+      "features": [],
+      "events": [
+       {
+        "name": "subscription_cancelled",
+        "status": "logged",
+        "match": "subscription_cancelled",
+        "match_kind": "exact",
+        "count": 640.0
+       },
+       {
+        "name": "payment_failed",
+        "status": "silent",
+        "match": "payment_failed",
+        "match_kind": "exact",
+        "count": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "referrals",
+    "name": "Referred subscribers",
+    "definition": "New subscribers who arrive through a friend",
+    "status": "measured",
+    "logged": 2,
+    "leaves": 2,
+    "drivers": [
+     {
+      "id": "sharing",
+      "name": "Sharing and referrals",
+      "status": "measured",
+      "features": [
+       "Family plan that lets one subscriber gift up to five seats",
+       "Leaderboards with friends"
+      ],
+      "events": [
+       {
+        "name": "referral_sent",
+        "status": "logged",
+        "match": "referral_sent",
+        "match_kind": "exact",
+        "count": 1250.0
+       },
+       {
+        "name": "referral_redeemed",
+        "status": "logged",
+        "match": "referral_redeemed",
+        "match_kind": "exact",
+        "count": 190.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "orphans": [
+  {
+   "event": "voice_exercise_skipped",
+   "count": 22100.0,
+   "suggested_driver": "Content completion"
+  },
+  {
+   "event": "settings_opened",
+   "count": 7300.0,
+   "suggested_driver": null
+  }
+ ],
+ "features": [
+  {
+   "text": "Streak freeze so a missed day does not break a habit",
+   "driver": "Habit loops",
+   "metric": "Weekly sessions per subscriber"
+  },
+  {
+   "text": "Smarter push reminders timed to when each learner usually practises",
+   "driver": "Habit loops",
+   "metric": "Weekly sessions per subscriber"
+  },
+  {
+   "text": "A new paywall with an annual plan first",
+   "driver": "Paywall conversion",
+   "metric": "New subscribers"
+  },
+  {
+   "text": "Family plan that lets one subscriber gift up to five seats",
+   "driver": "Sharing and referrals",
+   "metric": "Referred subscribers"
+  },
+  {
+   "text": "Offline lessons for commuters",
+   "driver": "Content completion",
+   "metric": "Weekly sessions per subscriber"
+  },
+  {
+   "text": "Leaderboards with friends",
+   "driver": "Sharing and referrals",
+   "metric": "Referred subscribers"
+  }
+ ],
+ "advice": [
+  {
+   "title": "Check why 1 event never fires",
+   "detail": "payment_failed is in the schema with zero volume. Either the tracking call is broken or the feature is unused."
+  },
+  {
+   "title": "Connect or retire 2 orphan events",
+   "detail": "They are logged but feed no metric in the tree. Likely homes: voice_exercise_skipped under Content completion."
+  }
+ ],
+ "warnings": [],
+ "badge": {
+  "message": "93% measurable",
+  "url": "https://img.shields.io/badge/metric%20tree-93%25%20measurable-green",
+  "markdown": "![metric tree: 93% measurable](https://img.shields.io/badge/metric%20tree-93%25%20measurable-green)"
+ },
+ "plate": {
+  "wide": {
+   "w": 1120,
+   "h": 629.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M560 154.0Q557 169.0 560 184.0",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M560 184.0Q563 189.0 560 194.0",
+     "c": "stem",
+     "w": 2.6
+    },
+    {
+     "t": "path",
+     "d": "M560 194.0Q557 292.0 560 390.0",
+     "c": "stem",
+     "w": 4.2
+    },
+    {
+     "t": "path",
+     "d": "M560 390.0Q563 403.5 560 417.0",
+     "c": "stem",
+     "w": 5.4
+    },
+    {
+     "t": "path",
+     "d": "M560 417.0Q557 429.0 560 441.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 560,
+     "y": 156.0,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M560 194.0C506.9 190.0 495.1 168.0 442 160.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 160.0C394.0 160.0 394.0 105.5 346 105.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 105.5C296.5 105.5 305.5 88.5 256 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 88.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 105.5C296.5 105.5 305.5 122.5 256 122.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 122.5,
+     "a": 175,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 105.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.9,
+     "d": "M442 160.0C394.0 160.0 394.0 214.5 346 214.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 214.5C296.5 214.5 305.5 180.5 256 180.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 180.5,
+     "a": 190,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 214.5C296.5 214.5 305.5 214.5 256 214.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 214.5,
+     "a": 180,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 214.5C296.5 214.5 305.5 248.5 256 248.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 248.5,
+     "a": 170,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 214.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 160.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 33.0,
+     "v": "New subscribers",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 51.0,
+     "v": "5 of 5 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 75.0,
+     "v": "Installs and sign-ups",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 93.0,
+     "v": "app_installed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 109.0,
+     "v": "as app_first_open",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 127.0,
+     "v": "signup_completed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 143.0,
+     "v": "as account_created",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 167.0,
+     "v": "Paywall conversion",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 185.0,
+     "v": "paywall_viewed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 201.0,
+     "v": "as paywall_shown",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 219.0,
+     "v": "trial_started",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 235.0,
+     "v": "as free_trial_started",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 253.0,
+     "v": "subscription_started",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 269.0,
+     "v": "as subscription_purchased",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.1,
+     "d": "M560 417.0C506.9 413.0 495.1 391.0 442 383.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 383.0C394.0 383.0 394.0 383.0 346 383.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 383.0C296.5 383.0 305.5 373.5 256 373.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 373.5,
+     "a": 183,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 383.0C296.5 383.0 305.5 392.5 256 392.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 392.5,
+     "a": 177,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 383.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 383.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 318.0,
+     "v": "Referred subscribers",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 336.0,
+     "v": "2 of 2 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 360.0,
+     "v": "Sharing and referrals",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 378.0,
+     "v": "referral_sent",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 397.0,
+     "v": "referral_redeemed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M560 184.0C613.1 180.0 624.9 158.0 678 150.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 150.0C726.0 150.0 726.0 119.0 774 119.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 119.0C823.5 119.0 814.5 109.5 864 109.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 109.5,
+     "a": -3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 119.0C823.5 119.0 814.5 128.5 864 128.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 128.5,
+     "a": 3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 119.0,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 150.0C726.0 150.0 726.0 181.0 774 181.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 181.0C823.5 181.0 814.5 171.5 864 171.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 171.5,
+     "a": -3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 181.0C823.5 181.0 814.5 190.5 864 190.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 190.5,
+     "a": 3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 181.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 150.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 33.0,
+     "v": "Weekly sessions per",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 54.0,
+     "v": "subscriber",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 72.0,
+     "v": "4 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 96.0,
+     "v": "Content completion",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 114.0,
+     "v": "lesson_started",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 133.0,
+     "v": "lesson_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 158.0,
+     "v": "Habit loops",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 176.0,
+     "v": "streak_extended",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 195.0,
+     "v": "reminder_opened",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 211.0,
+     "v": "as push_opened",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M560 390.0C613.1 386.0 624.9 364.0 678 356.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 356.0C726.0 356.0 726.0 325.0 774 325.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 325.0C823.5 325.0 814.5 315.5 864 315.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 315.5,
+     "a": -3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 325.0C823.5 325.0 814.5 334.5 864 334.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 334.5,
+     "a": 3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 325.0,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 356.0C726.0 356.0 726.0 387.0 774 387.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 387.0C823.5 387.0 814.5 377.5 864 377.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 377.5,
+     "a": -3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 387.0C823.5 387.0 814.5 396.5 864 396.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 396.5,
+     "a": 3,
+     "k": 1.0,
+     "s": "silent"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 387.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 356.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 260.0,
+     "v": "Renewal rate",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 278.0,
+     "v": "3 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 302.0,
+     "v": "Renewals",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 320.0,
+     "v": "subscription_renewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 339.0,
+     "v": "trial_converted",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 364.0,
+     "v": "Cancellations and billing",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 382.0,
+     "v": "subscription_cancelled",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 401.0,
+     "v": "payment_failed",
+     "c": "ev-silent",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 538,
+     "y": 415.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 485.0,
+     "y": 405.0,
+     "w": 32,
+     "h": 11,
+     "a": -18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 441.0C556 455.0 544.4 468.0 534 478.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 441.0C564 455.0 594.8 465.0 618 475.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 441.0C556 455.0 507.2 470.0 472 480.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 441.0C564 455.0 584.0 467.0 600 477.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 441.0C556 455.0 518.0 468.0 490 478.0"
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 513.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 543.0,
+     "v": "Weekly engaged subscribers",
+     "c": "ns",
+     "a": "middle",
+     "z": 26
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 565.0,
+     "v": "Paying subscribers who complete three or more sessions in 7 da…",
+     "c": "nsd",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 848,
+     "y": 495.0,
+     "w": 264,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 517.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 536.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 536.0,
+     "v": "Wordwell",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 553.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 553.0,
+     "v": "Consumer subscription",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 570.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 570.0,
+     "v": "14 of 15 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 587.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 587.0,
+     "v": "MT-2D54",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 515.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 519.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 537.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 541.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M8 559.0H20"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M17 555.0L23 563.0"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 563.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    }
+   ]
+  },
+  "narrow": {
+   "w": 360,
+   "h": 1283.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M22 187.0Q19 202.0 22 217.0",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M22 217.0Q25 352.5 22 488.0",
+     "c": "stem",
+     "w": 2.9
+    },
+    {
+     "t": "path",
+     "d": "M22 488.0Q19 595.8 22 703.5",
+     "c": "stem",
+     "w": 4.2
+    },
+    {
+     "t": "path",
+     "d": "M22 703.5Q25 802.2 22 901.0",
+     "c": "stem",
+     "w": 5.4
+    },
+    {
+     "t": "path",
+     "d": "M22 901.0Q19 913.0 22 925.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 22,
+     "y": 189.0,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M22 217.0C42.7 213.0 47.3 191.0 68 183.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 183.0C95.0 183.0 95.0 128.5 122 128.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 128.5C147.3 128.5 142.7 111.5 168 111.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 111.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 128.5C147.3 128.5 142.7 145.5 168 145.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 145.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 128.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.9,
+     "d": "M68 183.0C95.0 183.0 95.0 237.5 122 237.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 237.5C147.3 237.5 142.7 203.5 168 203.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 203.5,
+     "a": -18,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 237.5C147.3 237.5 142.7 237.5 168 237.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 237.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 237.5C147.3 237.5 142.7 271.5 168 271.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 271.5,
+     "a": 18,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 237.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 183.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 56.0,
+     "v": "New subscribers",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 74.0,
+     "v": "5 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 98.0,
+     "v": "Installs and sign-ups",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 116.0,
+     "v": "app_installed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 132.0,
+     "v": "as app_first_open",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 150.0,
+     "v": "signup_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 166.0,
+     "v": "as account_created",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 190.0,
+     "v": "Paywall conversion",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 208.0,
+     "v": "paywall_viewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 224.0,
+     "v": "as paywall_shown",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 242.0,
+     "v": "trial_started",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 258.0,
+     "v": "as free_trial_started",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 276.0,
+     "v": "subscription_started",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 292.0,
+     "v": "as subscription_purch…",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M22 488.0C42.7 484.0 47.3 462.0 68 454.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 454.0C95.0 454.0 95.0 423.0 122 423.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 423.0C147.3 423.0 142.7 413.5 168 413.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 413.5,
+     "a": -6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 423.0C147.3 423.0 142.7 432.5 168 432.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 432.5,
+     "a": 6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 423.0,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 454.0C95.0 454.0 95.0 485.0 122 485.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 485.0C147.3 485.0 142.7 475.5 168 475.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 475.5,
+     "a": -6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 485.0C147.3 485.0 142.7 494.5 168 494.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 494.5,
+     "a": 6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 485.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 454.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 338.0,
+     "v": "Weekly sessions",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 358.0,
+     "v": "per subscriber",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 376.0,
+     "v": "4 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 400.0,
+     "v": "Content completion",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 418.0,
+     "v": "lesson_started",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 437.0,
+     "v": "lesson_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 462.0,
+     "v": "Habit loops",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 480.0,
+     "v": "streak_extended",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 499.0,
+     "v": "reminder_opened",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 515.0,
+     "v": "as push_opened",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M22 703.5C42.7 699.5 47.3 677.5 68 669.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 669.5C95.0 669.5 95.0 626.0 122 626.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 626.0C147.3 626.0 142.7 616.5 168 616.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 616.5,
+     "a": -6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 626.0C147.3 626.0 142.7 635.5 168 635.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 635.5,
+     "a": 6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 626.0,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 669.5C95.0 669.5 95.0 713.0 122 713.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 713.0C147.3 713.0 142.7 695.5 168 695.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 695.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 713.0C147.3 713.0 142.7 730.5 168 730.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 730.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "silent"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 713.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 669.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 561.0,
+     "v": "Renewal rate",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 579.0,
+     "v": "3 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 603.0,
+     "v": "Renewals",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 621.0,
+     "v": "subscription_renewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 640.0,
+     "v": "trial_converted",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 665.0,
+     "v": "Cancellations and",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 682.0,
+     "v": "billing",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 700.0,
+     "v": "subscription_",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 716.0,
+     "v": "cancelled",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 735.0,
+     "v": "payment_failed",
+     "c": "ev-silent",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.1,
+     "d": "M22 901.0C42.7 897.0 47.3 875.0 68 867.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 867.0C95.0 867.0 95.0 867.0 122 867.0"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 867.0C147.3 867.0 142.7 857.5 168 857.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 857.5,
+     "a": -6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 867.0C147.3 867.0 142.7 876.5 168 876.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 876.5,
+     "a": 6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 867.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 867.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 782.0,
+     "v": "Referred",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 802.0,
+     "v": "subscribers",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 820.0,
+     "v": "2 of 2 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 844.0,
+     "v": "Sharing and referrals",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 862.0,
+     "v": "referral_sent",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 881.0,
+     "v": "referral_redeemed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 0,
+     "y": 899.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 29.0,
+     "y": 889.0,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 925.0C18 939.0 17.7 952.0 14.8 962.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 925.0C26 939.0 43.6 949.0 58 959.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 925.0C18 939.0 9.5 954.0 1.2 964.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 925.0C26 939.0 38.8 951.0 50 961.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 925.0C18 939.0 11.4 952.0 4.4 962.0"
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 991.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1017.0,
+     "v": "Weekly engaged subscribers",
+     "c": "ns",
+     "a": "start",
+     "z": 22
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1039.0,
+     "v": "Paying subscribers who complete three or more",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1057.0,
+     "v": "sessions in 7 days",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 1093.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1097.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 1115.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1119.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M4 1137.0H16"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M13 1133.0L19 1141.0"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1141.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 4,
+     "y": 1159.0,
+     "w": 352,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1181.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1200.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1200.0,
+     "v": "Wordwell",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1217.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1217.0,
+     "v": "Consumer subscription",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1234.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1234.0,
+     "v": "14 of 15 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1251.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1251.0,
+     "v": "MT-2D54",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+name: New business-model template or event alias
+description: Propose a template (media, fintech, B2B marketplace...) or an event spelling the matcher should know
+labels: ["template"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Business model or template
+      placeholder: "Ad-supported media"
+    validations:
+      required: true
+  - type: textarea
+    id: tree
+    attributes:
+      label: North star, input metrics, drivers and events
+      description: A rough outline is fine; we can turn it into JSON together.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: aliases
+    attributes:
+      label: Event spellings seen in real tracking plans (optional)
+      description: "e.g. Segment calls it 'Order Completed', Amplitude projects often use 'purchase'."

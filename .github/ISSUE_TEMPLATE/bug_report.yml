@@ -1,0 +1,33 @@
+name: Bug report
+description: A wrong match, a file that will not load, or a plate that renders badly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping! Please do not paste a confidential product description or tracking plan; a few made-up lines that reproduce the issue are perfect."
+  - type: input
+    id: version
+    attributes:
+      label: metric-tree version
+      placeholder: "metric-tree --version"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal input and command
+      description: A few lines of the description, a few events, and the exact command.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: "e.g. expected 'Purchase' to match order_completed; or two labels overlap on the plate."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python version and (for the viewer) browser

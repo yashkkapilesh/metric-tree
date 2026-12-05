@@ -1,0 +1,2060 @@
+{
+ "tool": "metric-tree",
+ "version": "0.1.0",
+ "product": "Hookline",
+ "sources": [
+  "product.md",
+  "events.json"
+ ],
+ "sheet": "MT-95BE",
+ "model": {
+  "id": "devtool",
+  "name": "Developer tool",
+  "chosen_by": "keyword score",
+  "scores": [
+   {
+    "id": "devtool",
+    "name": "Developer tool",
+    "score": 34.0,
+    "signals": [
+     [
+      "matching events",
+      6
+     ],
+     [
+      "request",
+      3
+     ],
+     [
+      "requests",
+      3
+     ],
+     [
+      "cli",
+      2
+     ],
+     [
+      "api",
+      1
+     ],
+     [
+      "developer",
+      1
+     ],
+     [
+      "developers",
+      1
+     ],
+     [
+      "endpoint",
+      1
+     ],
+     [
+      "sdk",
+      1
+     ],
+     [
+      "usage-based",
+      1
+     ],
+     [
+      "webhook",
+      1
+     ],
+     [
+      "webhooks",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "saas",
+    "name": "B2B SaaS",
+    "score": 5.5,
+    "signals": [
+     [
+      "team",
+      2
+     ],
+     [
+      "teams",
+      2
+     ],
+     [
+      "account",
+      1
+     ],
+     [
+      "matching events",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "ecommerce",
+    "name": "Ecommerce",
+    "score": 2.0,
+    "signals": [
+     [
+      "delivery",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "consumer_subscription",
+    "name": "Consumer subscription",
+    "score": 1.5,
+    "signals": [
+     [
+      "matching events",
+      1
+     ],
+     [
+      "monthly",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "marketplace",
+    "name": "Marketplace",
+    "score": 0.5,
+    "signals": [
+     [
+      "matching events",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "finding": "Weekly active integrations is 55% measurable",
+ "hero": "55%",
+ "context": "6 of 11 events in the Developer tool tree are logged. 5 events are missing, so Teammates and Plan limits can't be measured at all. 2 logged events feed no metric.",
+ "summary": {
+  "leaves": 11,
+  "logged": 6,
+  "silent": 0,
+  "missing": 5,
+  "unchecked": 0,
+  "measurability": 0.5455,
+  "metrics": 4,
+  "drivers": 6,
+  "unmeasurable_drivers": 2,
+  "schema_events": 8,
+  "orphans": 2,
+  "features": 4,
+  "unlinked_features": 0
+ },
+ "tree": {
+  "id": "weekly_active_integrations",
+  "name": "Weekly active integrations",
+  "definition": "Projects that make a successful production API call in the last 7 days",
+  "formula": "activated projects x share still calling the API, grown by team and paid usage",
+  "metrics": [
+   {
+    "id": "activated_projects",
+    "name": "Activated projects",
+    "definition": "Projects that make a first successful call within 7 days of sign-up",
+    "status": "partly measured",
+    "logged": 3,
+    "leaves": 4,
+    "drivers": [
+     {
+      "id": "signup",
+      "name": "Developer sign-ups",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "signup_completed",
+        "status": "logged",
+        "match": "user.signed_up",
+        "match_kind": "exact",
+        "count": 1420.0
+       }
+      ]
+     },
+     {
+      "id": "first_call",
+      "name": "Time to first call",
+      "status": "partly measured",
+      "features": [
+       "A five-minute quickstart that gets a first signed request delivered from the CLI"
+      ],
+      "events": [
+       {
+        "name": "api_key_created",
+        "status": "logged",
+        "match": "api_key.created",
+        "match_kind": "exact",
+        "count": 1105.0
+       },
+       {
+        "name": "sdk_installed",
+        "status": "logged",
+        "match": "cli.installed",
+        "match_kind": "exact",
+        "count": 610.0
+       },
+       {
+        "name": "first_api_call",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "usage_depth",
+    "name": "Production usage",
+    "definition": "Successful calls per active project per week",
+    "status": "partly measured",
+    "logged": 3,
+    "leaves": 4,
+    "drivers": [
+     {
+      "id": "calls",
+      "name": "API reliability",
+      "status": "measured",
+      "features": [
+       "Delivery logs with replay for failed requests",
+       "Alerts when a project hits its monthly request limit"
+      ],
+      "events": [
+       {
+        "name": "api_call_succeeded",
+        "status": "logged",
+        "match": "request.succeeded",
+        "match_kind": "exact",
+        "count": 48200000.0
+       },
+       {
+        "name": "api_call_failed",
+        "status": "logged",
+        "match": "request.failed",
+        "match_kind": "exact",
+        "count": 312000.0
+       }
+      ]
+     },
+     {
+      "id": "breadth",
+      "name": "Feature breadth",
+      "status": "partly measured",
+      "features": [],
+      "events": [
+       {
+        "name": "webhook_configured",
+        "status": "logged",
+        "match": "endpoint.created",
+        "match_kind": "exact",
+        "count": 2240.0
+       },
+       {
+        "name": "production_enabled",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "team_adoption",
+    "name": "Team adoption",
+    "definition": "Projects with two or more developers",
+    "status": "unmeasurable",
+    "logged": 0,
+    "leaves": 1,
+    "drivers": [
+     {
+      "id": "team",
+      "name": "Teammates",
+      "status": "unmeasurable",
+      "features": [
+       "Organization accounts with roles so a whole team can share projects"
+      ],
+      "events": [
+       {
+        "name": "teammate_invited",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "paid_usage",
+    "name": "Paid usage",
+    "definition": "Projects on a paid plan or over the free tier",
+    "status": "unmeasurable",
+    "logged": 0,
+    "leaves": 2,
+    "drivers": [
+     {
+      "id": "limits",
+      "name": "Plan limits",
+      "status": "unmeasurable",
+      "features": [],
+      "events": [
+       {
+        "name": "usage_limit_reached",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       },
+       {
+        "name": "plan_upgraded",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "orphans": [
+  {
+   "event": "docs.searched",
+   "count": 8800.0,
+   "suggested_driver": "Developer sign-ups"
+  },
+  {
+   "event": "delivery.replayed",
+   "count": 5100.0,
+   "suggested_driver": null
+  }
+ ],
+ "features": [
+  {
+   "text": "A five-minute quickstart that gets a first signed request delivered from the CLI",
+   "driver": "Time to first call",
+   "metric": "Activated projects"
+  },
+  {
+   "text": "Delivery logs with replay for failed requests",
+   "driver": "API reliability",
+   "metric": "Production usage"
+  },
+  {
+   "text": "Organization accounts with roles so a whole team can share projects",
+   "driver": "Teammates",
+   "metric": "Team adoption"
+  },
+  {
+   "text": "Alerts when a project hits its monthly request limit",
+   "driver": "API reliability",
+   "metric": "Production usage"
+  }
+ ],
+ "advice": [
+  {
+   "title": "Instrument teammates",
+   "detail": "Log teammate_invited. Until then team adoption has no signal from teammates."
+  },
+  {
+   "title": "Instrument plan limits",
+   "detail": "Log usage_limit_reached and plan_upgraded. Until then paid usage has no signal from plan limits."
+  },
+  {
+   "title": "Fill the gaps in half-measured drivers",
+   "detail": "Add first_api_call and production_enabled to complete drivers you already track."
+  },
+  {
+   "title": "Connect or retire 2 orphan events",
+   "detail": "They are logged but feed no metric in the tree. Likely homes: docs.searched under Developer sign-ups."
+  }
+ ],
+ "warnings": [],
+ "badge": {
+  "message": "55% measurable",
+  "url": "https://img.shields.io/badge/metric%20tree-55%25%20measurable-orange",
+  "markdown": "![metric tree: 55% measurable](https://img.shields.io/badge/metric%20tree-55%25%20measurable-orange)"
+ },
+ "plate": {
+  "wide": {
+   "w": 1120,
+   "h": 580.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M560 138.5Q557 153.5 560 168.5",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M560 168.5Q563 177.0 560 185.5",
+     "c": "stem",
+     "w": 3.1
+    },
+    {
+     "t": "path",
+     "d": "M560 185.5Q557 272.0 560 358.5",
+     "c": "stem",
+     "w": 4.7
+    },
+    {
+     "t": "path",
+     "d": "M560 358.5Q563 363.2 560 368.0",
+     "c": "stem",
+     "w": 5.2
+    },
+    {
+     "t": "path",
+     "d": "M560 368.0Q557 380.0 560 392.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 560,
+     "y": 140.5,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.7,
+     "d": "M560 168.5C506.9 164.5 495.1 142.5 442 134.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M442 134.5C394.0 134.5 394.0 88.5 346 88.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 88.5C296.5 88.5 305.5 88.5 256 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 88.5,
+     "a": 180,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 88.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.9,
+     "d": "M442 134.5C394.0 134.5 394.0 180.5 346 180.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 180.5C296.5 180.5 305.5 146.5 256 146.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 146.5,
+     "a": 190,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 180.5C296.5 180.5 305.5 180.5 256 180.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 180.5,
+     "a": 180,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M346 180.5C296.5 180.5 305.5 214.5 246.1 214.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M243.1 210.5L249.1 218.5"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 180.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 134.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 33.0,
+     "v": "Activated projects",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 51.0,
+     "v": "3 of 4 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 75.0,
+     "v": "Developer sign-ups",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 93.0,
+     "v": "signup_completed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 109.0,
+     "v": "as user.signed_up",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 133.0,
+     "v": "Time to first call",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 151.0,
+     "v": "api_key_created",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 167.0,
+     "v": "as api_key.created",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 185.0,
+     "v": "sdk_installed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 201.0,
+     "v": "as cli.installed",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 219.0,
+     "v": "first_api_call",
+     "c": "ev-missing",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.0,
+     "d": "M560 358.5C506.9 354.5 495.1 332.5 442 324.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M442 324.5C394.0 324.5 394.0 324.5 346 324.5"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M346 324.5C296.5 324.5 305.5 324.5 246.1 324.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M243.1 320.5L249.1 328.5"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 324.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 324.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 269.0,
+     "v": "Team adoption",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 287.0,
+     "v": "0 of 1 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 311.0,
+     "v": "Teammates",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 329.0,
+     "v": "teammate_invited",
+     "c": "ev-missing",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.7,
+     "d": "M560 185.5C613.1 181.5 624.9 159.5 678 151.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 151.5C726.0 151.5 726.0 105.5 774 105.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 105.5C823.5 105.5 814.5 88.5 864 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 88.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 105.5C823.5 105.5 814.5 122.5 864 122.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 122.5,
+     "a": 5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 105.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 151.5C726.0 151.5 726.0 197.5 774 197.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 197.5C823.5 197.5 814.5 180.5 864 180.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 180.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 197.5C823.5 197.5 814.5 214.5 873.9 214.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 210.5L876.9 218.5"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 197.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 151.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 33.0,
+     "v": "Production usage",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 51.0,
+     "v": "3 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 75.0,
+     "v": "API reliability",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 93.0,
+     "v": "api_call_succeeded",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 109.0,
+     "v": "as request.succeeded",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 127.0,
+     "v": "api_call_failed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 143.0,
+     "v": "as request.failed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 167.0,
+     "v": "Feature breadth",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 185.0,
+     "v": "webhook_configured",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 201.0,
+     "v": "as endpoint.created",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 219.0,
+     "v": "production_enabled",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.2,
+     "d": "M560 368.0C613.1 364.0 624.9 342.0 678 334.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 334.0C726.0 334.0 726.0 334.0 774 334.0"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 334.0C823.5 334.0 814.5 324.5 873.9 324.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 320.5L876.9 328.5"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 334.0C823.5 334.0 814.5 343.5 873.9 343.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 339.5L876.9 347.5"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 334.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 334.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 269.0,
+     "v": "Paid usage",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 287.0,
+     "v": "0 of 2 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 311.0,
+     "v": "Plan limits",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 329.0,
+     "v": "usage_limit_reached",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 348.0,
+     "v": "plan_upgraded",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 538,
+     "y": 366.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 603.0,
+     "y": 356.0,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 392.0C556 406.0 544.4 418.0 534 428.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 392.0C564 406.0 594.8 417.0 618 427.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 392.0C556 406.0 507.2 414.0 472 424.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 392.0C564 406.0 584.0 417.0 600 427.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 392.0C556 406.0 518.0 414.0 490 424.0"
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 464.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 494.0,
+     "v": "Weekly active integrations",
+     "c": "ns",
+     "a": "middle",
+     "z": 26
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 516.0,
+     "v": "Projects that make a successful production API call in the las…",
+     "c": "nsd",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 848,
+     "y": 446.0,
+     "w": 264,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 468.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 487.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 487.0,
+     "v": "Hookline",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 504.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 504.0,
+     "v": "Developer tool",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 521.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 521.0,
+     "v": "6 of 11 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 538.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 538.0,
+     "v": "MT-95BE",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 466.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 470.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 488.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 492.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M8 510.0H20"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M17 506.0L23 514.0"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 514.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    }
+   ]
+  },
+  "narrow": {
+   "w": 360,
+   "h": 1130.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M22 181.5Q19 196.5 22 211.5",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M22 211.5Q25 336.5 22 461.5",
+     "c": "stem",
+     "w": 3.1
+    },
+    {
+     "t": "path",
+     "d": "M22 461.5Q19 546.5 22 631.5",
+     "c": "stem",
+     "w": 4.7
+    },
+    {
+     "t": "path",
+     "d": "M22 631.5Q25 689.8 22 748.0",
+     "c": "stem",
+     "w": 5.2
+    },
+    {
+     "t": "path",
+     "d": "M22 748.0Q19 760.0 22 772.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 22,
+     "y": 183.5,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.7,
+     "d": "M22 211.5C42.7 207.5 47.3 185.5 68 177.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 177.5C95.0 177.5 95.0 131.5 122 131.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 131.5C147.3 131.5 142.7 131.5 168 131.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 131.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 131.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.9,
+     "d": "M68 177.5C95.0 177.5 95.0 223.5 122 223.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 223.5C147.3 223.5 142.7 189.5 168 189.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 189.5,
+     "a": -18,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 223.5C147.3 223.5 142.7 223.5 168 223.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 223.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 223.5C147.3 223.5 142.7 257.5 176.1 257.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 253.5L179.1 261.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 223.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 177.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 56.0,
+     "v": "Activated",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 76.0,
+     "v": "projects",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 94.0,
+     "v": "3 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 118.0,
+     "v": "Developer sign-ups",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 136.0,
+     "v": "signup_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 152.0,
+     "v": "as user.signed_up",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 176.0,
+     "v": "Time to first call",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 194.0,
+     "v": "api_key_created",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 210.0,
+     "v": "as api_key.created",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 228.0,
+     "v": "sdk_installed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 244.0,
+     "v": "as cli.installed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 262.0,
+     "v": "first_api_call",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.7,
+     "d": "M22 461.5C42.7 457.5 47.3 435.5 68 427.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 427.5C95.0 427.5 95.0 381.5 122 381.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 381.5C147.3 381.5 142.7 364.5 168 364.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 364.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 381.5C147.3 381.5 142.7 398.5 168 398.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 398.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 381.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 427.5C95.0 427.5 95.0 473.5 122 473.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 473.5C147.3 473.5 142.7 456.5 168 456.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 456.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 473.5C147.3 473.5 142.7 490.5 176.1 490.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 486.5L179.1 494.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 473.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 427.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 309.0,
+     "v": "Production usage",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 327.0,
+     "v": "3 of 4 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 351.0,
+     "v": "API reliability",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 369.0,
+     "v": "api_call_succeeded",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 385.0,
+     "v": "as request.succeeded",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 403.0,
+     "v": "api_call_failed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 419.0,
+     "v": "as request.failed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 443.0,
+     "v": "Feature breadth",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 461.0,
+     "v": "webhook_configured",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 477.0,
+     "v": "as endpoint.created",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 495.0,
+     "v": "production_enabled",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.0,
+     "d": "M22 631.5C42.7 627.5 47.3 605.5 68 597.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 597.5C95.0 597.5 95.0 597.5 122 597.5"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 597.5C147.3 597.5 142.7 597.5 176.1 597.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 593.5L179.1 601.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 597.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 597.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 542.0,
+     "v": "Team adoption",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 560.0,
+     "v": "0 of 1 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 584.0,
+     "v": "Teammates",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 602.0,
+     "v": "teammate_invited",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.2,
+     "d": "M22 748.0C42.7 744.0 47.3 722.0 68 714.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 714.0C95.0 714.0 95.0 714.0 122 714.0"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 714.0C147.3 714.0 142.7 704.5 176.1 704.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 700.5L179.1 708.5"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 714.0C147.3 714.0 142.7 723.5 176.1 723.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 719.5L179.1 727.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 714.0,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 714.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 649.0,
+     "v": "Paid usage",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 667.0,
+     "v": "0 of 2 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 691.0,
+     "v": "Plan limits",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 709.0,
+     "v": "usage_limit_reached",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 728.0,
+     "v": "plan_upgraded",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 0,
+     "y": 746.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 29.0,
+     "y": 736.0,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 772.0C18 786.0 17.7 798.0 14.8 808.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 772.0C26 786.0 43.6 797.0 58 807.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 772.0C18 786.0 9.5 794.0 1.2 804.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 772.0C26 786.0 38.8 797.0 50 807.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 772.0C18 786.0 11.4 794.0 4.4 804.0"
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 838.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 864.0,
+     "v": "Weekly active integrations",
+     "c": "ns",
+     "a": "start",
+     "z": 22
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 886.0,
+     "v": "Projects that make a successful production API",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 904.0,
+     "v": "call in the last 7 days",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 940.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 944.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 962.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 966.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M4 984.0H16"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M13 980.0L19 988.0"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 988.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 4,
+     "y": 1006.0,
+     "w": 352,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1028.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1047.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1047.0,
+     "v": "Hookline",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1064.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1064.0,
+     "v": "Developer tool",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1081.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1081.0,
+     "v": "6 of 11 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1098.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1098.0,
+     "v": "MT-95BE",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    }
+   ]
+  }
+ }
+}

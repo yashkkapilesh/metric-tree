@@ -1,0 +1,281 @@
+{
+ "id": "consumer_subscription",
+ "name": "Consumer subscription",
+ "order": 3,
+ "keywords": {
+  "subscriber": 3,
+  "subscribers": 3,
+  "subscription": 2,
+  "app": 1,
+  "ios": 2,
+  "android": 2,
+  "mobile": 1,
+  "paywall": 4,
+  "premium": 2,
+  "monthly": 1,
+  "annual": 1,
+  "streak": 3,
+  "lesson": 2,
+  "lessons": 2,
+  "workout": 2,
+  "meditation": 2,
+  "episode": 2,
+  "habit": 2,
+  "learner": 2,
+  "learners": 2,
+  "consumer": 2,
+  "push": 1
+ },
+ "north_star": {
+  "id": "weekly_engaged_subscribers",
+  "name": "Weekly engaged subscribers",
+  "definition": "Paying subscribers who complete three or more sessions in 7 days",
+  "formula": "new subscribers + renewing subscribers, times the share who stay engaged"
+ },
+ "metrics": [
+  {
+   "id": "new_subscribers",
+   "name": "New subscribers",
+   "definition": "People who start a paid plan or a trial that converts",
+   "drivers": [
+    {
+     "id": "install",
+     "name": "Installs and sign-ups",
+     "keywords": [
+      "install",
+      "download",
+      "store",
+      "signup",
+      "account",
+      "onboarding"
+     ],
+     "events": [
+      {
+       "name": "app_installed",
+       "aliases": [
+        "app_first_open",
+        "first_open",
+        "install"
+       ]
+      },
+      {
+       "name": "signup_completed",
+       "aliases": [
+        "sign_up",
+        "account_created",
+        "user_signed_up"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "paywall",
+     "name": "Paywall conversion",
+     "keywords": [
+      "paywall",
+      "trial",
+      "premium",
+      "offer",
+      "price",
+      "plan"
+     ],
+     "events": [
+      {
+       "name": "paywall_viewed",
+       "aliases": [
+        "paywall_shown",
+        "subscription_offer_viewed"
+       ]
+      },
+      {
+       "name": "trial_started",
+       "aliases": [
+        "free_trial_started",
+        "start_trial"
+       ]
+      },
+      {
+       "name": "subscription_started",
+       "aliases": [
+        "subscription_purchased",
+        "subscribed",
+        "purchase_completed"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "engagement",
+   "name": "Weekly sessions per subscriber",
+   "definition": "Sessions completed per subscriber per week",
+   "drivers": [
+    {
+     "id": "content",
+     "name": "Content completion",
+     "keywords": [
+      "lesson",
+      "workout",
+      "episode",
+      "content",
+      "course",
+      "session",
+      "exercise",
+      "practice"
+     ],
+     "events": [
+      {
+       "name": "lesson_started",
+       "aliases": [
+        "content_started",
+        "workout_started",
+        "episode_played",
+        "session_started"
+       ]
+      },
+      {
+       "name": "lesson_completed",
+       "aliases": [
+        "content_completed",
+        "workout_completed",
+        "episode_completed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "habit",
+     "name": "Habit loops",
+     "keywords": [
+      "streak",
+      "reminder",
+      "notification",
+      "push",
+      "goal",
+      "daily",
+      "habit"
+     ],
+     "events": [
+      {
+       "name": "streak_extended",
+       "aliases": [
+        "streak_continued",
+        "daily_goal_reached"
+       ]
+      },
+      {
+       "name": "reminder_opened",
+       "aliases": [
+        "push_opened",
+        "notification_opened"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "retention",
+   "name": "Renewal rate",
+   "definition": "Share of subscribers who renew at the end of each period",
+   "drivers": [
+    {
+     "id": "renewal",
+     "name": "Renewals",
+     "keywords": [
+      "renew",
+      "renewal",
+      "annual",
+      "monthly",
+      "convert"
+     ],
+     "events": [
+      {
+       "name": "subscription_renewed",
+       "aliases": [
+        "renewal_succeeded"
+       ]
+      },
+      {
+       "name": "trial_converted",
+       "aliases": [
+        "trial_conversion"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "cancellation",
+     "name": "Cancellations and billing",
+     "keywords": [
+      "cancel",
+      "churn",
+      "billing",
+      "refund",
+      "pause"
+     ],
+     "events": [
+      {
+       "name": "subscription_cancelled",
+       "aliases": [
+        "subscription_canceled",
+        "cancel_completed"
+       ]
+      },
+      {
+       "name": "payment_failed",
+       "aliases": [
+        "billing_failed",
+        "billing_issue"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "referrals",
+   "name": "Referred subscribers",
+   "definition": "New subscribers who arrive through a friend",
+   "drivers": [
+    {
+     "id": "sharing",
+     "name": "Sharing and referrals",
+     "keywords": [
+      "share",
+      "invite",
+      "friend",
+      "referral",
+      "refer",
+      "gift",
+      "family"
+     ],
+     "events": [
+      {
+       "name": "referral_sent",
+       "aliases": [
+        "invite_sent",
+        "friend_invited"
+       ]
+      },
+      {
+       "name": "referral_redeemed",
+       "aliases": [
+        "invite_accepted",
+        "referral_converted"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  }
+ ]
+}

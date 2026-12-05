@@ -1,0 +1,40 @@
+flowchart TD
+  ns(["Weekly completed rentals"])
+  ns --> m0["Active buyers"]
+  m0 --> m0d0("Buyer acquisition")
+  m0d0 --> m0d0e0["buyer_signed_up"]:::logged
+  m0d0 --> m0d0e1["app_installed"]:::missing
+  m0 --> m0d1("Search and discovery")
+  m0d1 --> m0d1e0["search_performed"]:::logged
+  m0d1 --> m0d1e1["listing_viewed"]:::logged
+  m0 --> m0d2("Purchase intent")
+  m0d2 --> m0d2e0["listing_saved"]:::logged
+  m0d2 --> m0d2e1["seller_contacted"]:::missing
+  ns --> m1["Active listings"]
+  m1 --> m1d0("Seller onboarding")
+  m1d0 --> m1d0e0["seller_signed_up"]:::logged
+  m1d0 --> m1d0e1["seller_verified"]:::missing
+  m1 --> m1d1("Listing creation")
+  m1d1 --> m1d1e0["listing_created"]:::logged
+  m1d1 --> m1d1e1["listing_updated"]:::logged
+  m1 --> m1d2("Availability")
+  m1d2 --> m1d2e0["availability_updated"]:::missing
+  ns --> m2["Match rate"]
+  m2 --> m2d0("Requests and checkout")
+  m2d0 --> m2d0e0["checkout_started"]:::missing
+  m2d0 --> m2d0e1["booking_requested"]:::logged
+  m2 --> m2d1("Seller acceptance")
+  m2d1 --> m2d1e0["booking_accepted"]:::logged
+  m2d1 --> m2d1e1["booking_declined"]:::logged
+  m2 --> m2d2("Payment")
+  m2d2 --> m2d2e0["payment_completed"]:::logged
+  ns --> m3["Transaction quality"]
+  m3 --> m3d0("Fulfilment")
+  m3d0 --> m3d0e0["transaction_completed"]:::logged
+  m3 --> m3d1("Trust and reviews")
+  m3d1 --> m3d1e0["review_submitted"]:::logged
+  m3d1 --> m3d1e1["dispute_opened"]:::missing
+  classDef logged fill:#6E4A2A,color:#ffffff,stroke:#5B3A1E
+  classDef silent fill:#FBF8F2,color:#555555,stroke:#5B3A1E
+  classDef missing fill:#FFFFFF,color:#B3261E,stroke:#B3261E,stroke-dasharray:4 3
+  classDef unchecked fill:#FBF8F2,color:#111111,stroke:#5B3A1E,stroke-dasharray:3 2

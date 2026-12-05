@@ -1,0 +1,57 @@
+metric-tree  product.md + events.csv  (Ecommerce)
+
+Weekly orders delivered is 80% measurable
+12 of 15 events in the Ecommerce tree are logged. 3 events are missing. 2 logged
+events feed no metric.
+
+        80%  of leaves logged
+          3  events missing or silent
+     0 of 8  drivers with no signal
+          2  logged events that feed no metric
+
+Weekly orders delivered  (north star)
+├─ Store sessions                                                            3/3
+│  ├─ Product discovery
+│  │  · product_list_viewed                                               logged
+│  │  · products_searched                                                 logged
+│  └─ Product page views
+│     · product_viewed                                                    logged
+├─ Conversion rate                                                           5/5
+│  ├─ Add to cart
+│  │  · product_added                                                     logged
+│  │  · cart_viewed                                                       logged
+│  └─ Checkout completion
+│     · checkout_started                                                  logged
+│     · payment_info_entered                                              logged
+│     · order_completed                                                   logged
+├─ Average order value                                                       1/2
+│  └─ Basket building
+│     · coupon_applied                                                    logged
+│     · recommendation_clicked                                        not logged
+└─ Repeat purchase rate                                                      3/5
+   ├─ Delivery experience
+   │  · order_shipped                                                     logged
+   │  · order_delivered                                               not logged
+   ├─ Returns
+   │  · return_requested                                                  logged
+   └─ Re-engagement
+      · product_added_to_wishlist                                         logged
+      · email_clicked                                                 not logged
+
+Logged events that feed no metric (2)
+  Size Guide Opened, Newsletter Signup
+
+Features
+  Faster checkout with express pay and saved ad…  Checkout completion
+  Bundles on product pages ("complete the set")…  Product page views
+  Order tracking page with delivery updates by …  Delivery experience
+  Self-serve returns and exchanges                Returns
+  Wishlist reminders when a sold-out piece is r…  Re-engagement
+
+What to log next
+  1. Fill the gaps in half-measured drivers.
+     Add recommendation_clicked, order_delivered and email_clicked to complete
+     drivers you already track.
+  2. Connect or retire 2 orphan events.
+     They are logged but feed no metric in the tree. Likely homes: Size Guide
+     Opened under Product page views; Newsletter Signup under Re-engagement.

@@ -1,0 +1,6 @@
+{
+  "name": "metric-tree",
+  "description": "North-star decomposition for PMs. Give it a product description and your event schema; get a metric tree (north star, input metrics, drivers, events) drawn as a herbarium plate, with every leaf you can't measure flagged: \"Weekly active teams is 58% measurable\". Mermaid, HTML, SVG, CI gate. Local, deterministic, stdlib only.",
+  "topics": ["product-management", "metrics", "north-star", "metric-tree", "kpi", "analytics", "tracking-plan", "mermaid", "cli", "python", "github-action", "agent-skills"],
+  "homepage": ""
+}

@@ -1,0 +1,18 @@
+# .github/workflows/metric-tree.yml
+# Fails a pull request that changes the tracking plan if the north-star tree drops below 80%.
+name: Metric tree coverage
+on:
+  pull_request:
+    paths: ["analytics/**", "docs/product.md"]
+permissions:
+  contents: read
+jobs:
+  metric-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: yashkkapilesh/metric-tree@v0.1.0   # pin to a commit SHA in production
+        with:
+          description: docs/product.md
+          events: analytics/tracking-plan.json
+          fail-under: "80"

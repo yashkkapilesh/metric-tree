@@ -1,0 +1,2498 @@
+{
+ "tool": "metric-tree",
+ "version": "0.1.0",
+ "product": "Kilnworks",
+ "sources": [
+  "product.md",
+  "events.csv"
+ ],
+ "sheet": "MT-DC50",
+ "model": {
+  "id": "ecommerce",
+  "name": "Ecommerce",
+  "chosen_by": "keyword score",
+  "scores": [
+   {
+    "id": "ecommerce",
+    "name": "Ecommerce",
+    "score": 29.0,
+    "signals": [
+     [
+      "matching events",
+      12
+     ],
+     [
+      "basket",
+      1
+     ],
+     [
+      "cart",
+      1
+     ],
+     [
+      "checkout",
+      1
+     ],
+     [
+      "delivery",
+      1
+     ],
+     [
+      "dtc",
+      1
+     ],
+     [
+      "ecommerce",
+      1
+     ],
+     [
+      "order",
+      1
+     ],
+     [
+      "orders",
+      1
+     ],
+     [
+      "product",
+      1
+     ],
+     [
+      "products",
+      1
+     ],
+     [
+      "returns",
+      1
+     ],
+     [
+      "store",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "marketplace",
+    "name": "Marketplace",
+    "score": 2.0,
+    "signals": [
+     [
+      "matching events",
+      4
+     ]
+    ]
+   },
+   {
+    "id": "saas",
+    "name": "B2B SaaS",
+    "score": 0.0,
+    "signals": []
+   },
+   {
+    "id": "consumer_subscription",
+    "name": "Consumer subscription",
+    "score": 0.0,
+    "signals": []
+   },
+   {
+    "id": "devtool",
+    "name": "Developer tool",
+    "score": 0.0,
+    "signals": []
+   }
+  ]
+ },
+ "finding": "Weekly orders delivered is 80% measurable",
+ "hero": "80%",
+ "context": "12 of 15 events in the Ecommerce tree are logged. 3 events are missing. 2 logged events feed no metric.",
+ "summary": {
+  "leaves": 15,
+  "logged": 12,
+  "silent": 0,
+  "missing": 3,
+  "unchecked": 0,
+  "measurability": 0.8,
+  "metrics": 4,
+  "drivers": 8,
+  "unmeasurable_drivers": 0,
+  "schema_events": 14,
+  "orphans": 2,
+  "features": 5,
+  "unlinked_features": 0
+ },
+ "tree": {
+  "id": "weekly_orders_delivered",
+  "name": "Weekly orders delivered",
+  "definition": "Orders delivered to customers in a week, net of returns",
+  "formula": "store sessions x conversion rate x (1 + repeat purchase rate) - returns",
+  "metrics": [
+   {
+    "id": "store_traffic",
+    "name": "Store sessions",
+    "definition": "Sessions that view at least one product",
+    "status": "measured",
+    "logged": 3,
+    "leaves": 3,
+    "drivers": [
+     {
+      "id": "discovery",
+      "name": "Product discovery",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "product_list_viewed",
+        "status": "logged",
+        "match": "Product List Viewed",
+        "match_kind": "exact",
+        "count": 120400.0
+       },
+       {
+        "name": "products_searched",
+        "status": "logged",
+        "match": "Products Searched",
+        "match_kind": "exact",
+        "count": 8800.0
+       }
+      ]
+     },
+     {
+      "id": "product_page",
+      "name": "Product page views",
+      "status": "measured",
+      "features": [
+       "Bundles on product pages (\"complete the set\") to raise basket size"
+      ],
+      "events": [
+       {
+        "name": "product_viewed",
+        "status": "logged",
+        "match": "Product Viewed",
+        "match_kind": "exact",
+        "count": 96500.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "conversion",
+    "name": "Conversion rate",
+    "definition": "Share of sessions that end in an order",
+    "status": "measured",
+    "logged": 5,
+    "leaves": 5,
+    "drivers": [
+     {
+      "id": "cart",
+      "name": "Add to cart",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "product_added",
+        "status": "logged",
+        "match": "Product Added",
+        "match_kind": "exact",
+        "count": 14300.0
+       },
+       {
+        "name": "cart_viewed",
+        "status": "logged",
+        "match": "Cart Viewed",
+        "match_kind": "exact",
+        "count": 11900.0
+       }
+      ]
+     },
+     {
+      "id": "checkout",
+      "name": "Checkout completion",
+      "status": "measured",
+      "features": [
+       "Faster checkout with express pay and saved addresses"
+      ],
+      "events": [
+       {
+        "name": "checkout_started",
+        "status": "logged",
+        "match": "Checkout Started",
+        "match_kind": "exact",
+        "count": 6200.0
+       },
+       {
+        "name": "payment_info_entered",
+        "status": "logged",
+        "match": "Payment Info Entered",
+        "match_kind": "exact",
+        "count": 4300.0
+       },
+       {
+        "name": "order_completed",
+        "status": "logged",
+        "match": "Order Completed",
+        "match_kind": "exact",
+        "count": 3810.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "order_value",
+    "name": "Average order value",
+    "definition": "Revenue per order before returns",
+    "status": "partly measured",
+    "logged": 1,
+    "leaves": 2,
+    "drivers": [
+     {
+      "id": "basket",
+      "name": "Basket building",
+      "status": "partly measured",
+      "features": [],
+      "events": [
+       {
+        "name": "coupon_applied",
+        "status": "logged",
+        "match": "Coupon Applied",
+        "match_kind": "exact",
+        "count": 940.0
+       },
+       {
+        "name": "recommendation_clicked",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "repeat_customers",
+    "name": "Repeat purchase rate",
+    "definition": "Customers who order again within 90 days",
+    "status": "partly measured",
+    "logged": 3,
+    "leaves": 5,
+    "drivers": [
+     {
+      "id": "delivery",
+      "name": "Delivery experience",
+      "status": "partly measured",
+      "features": [
+       "Order tracking page with delivery updates by email"
+      ],
+      "events": [
+       {
+        "name": "order_shipped",
+        "status": "logged",
+        "match": "Order Shipped",
+        "match_kind": "exact",
+        "count": 3700.0
+       },
+       {
+        "name": "order_delivered",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     },
+     {
+      "id": "returns",
+      "name": "Returns",
+      "status": "measured",
+      "features": [
+       "Self-serve returns and exchanges"
+      ],
+      "events": [
+       {
+        "name": "return_requested",
+        "status": "logged",
+        "match": "Order Refunded",
+        "match_kind": "exact",
+        "count": 120.0
+       }
+      ]
+     },
+     {
+      "id": "reengagement",
+      "name": "Re-engagement",
+      "status": "partly measured",
+      "features": [
+       "Wishlist reminders when a sold-out piece is restocked"
+      ],
+      "events": [
+       {
+        "name": "product_added_to_wishlist",
+        "status": "logged",
+        "match": "Product Added to Wishlist",
+        "match_kind": "exact",
+        "count": 2100.0
+       },
+       {
+        "name": "email_clicked",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "orphans": [
+  {
+   "event": "Size Guide Opened",
+   "count": 4400.0,
+   "suggested_driver": "Product page views"
+  },
+  {
+   "event": "Newsletter Signup",
+   "count": 1900.0,
+   "suggested_driver": "Re-engagement"
+  }
+ ],
+ "features": [
+  {
+   "text": "Faster checkout with express pay and saved addresses",
+   "driver": "Checkout completion",
+   "metric": "Conversion rate"
+  },
+  {
+   "text": "Bundles on product pages (\"complete the set\") to raise basket size",
+   "driver": "Product page views",
+   "metric": "Store sessions"
+  },
+  {
+   "text": "Order tracking page with delivery updates by email",
+   "driver": "Delivery experience",
+   "metric": "Repeat purchase rate"
+  },
+  {
+   "text": "Self-serve returns and exchanges",
+   "driver": "Returns",
+   "metric": "Repeat purchase rate"
+  },
+  {
+   "text": "Wishlist reminders when a sold-out piece is restocked",
+   "driver": "Re-engagement",
+   "metric": "Repeat purchase rate"
+  }
+ ],
+ "advice": [
+  {
+   "title": "Fill the gaps in half-measured drivers",
+   "detail": "Add recommendation_clicked, order_delivered and email_clicked to complete drivers you already track."
+  },
+  {
+   "title": "Connect or retire 2 orphan events",
+   "detail": "They are logged but feed no metric in the tree. Likely homes: Size Guide Opened under Product page views; Newsletter Signup under Re-engagement."
+  }
+ ],
+ "warnings": [],
+ "badge": {
+  "message": "80% measurable",
+  "url": "https://img.shields.io/badge/metric%20tree-80%25%20measurable-green",
+  "markdown": "![metric tree: 80% measurable](https://img.shields.io/badge/metric%20tree-80%25%20measurable-green)"
+ },
+ "plate": {
+  "wide": {
+   "w": 1120,
+   "h": 756.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M560 147.0Q557 162.0 560 177.0",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M560 177.0Q563 185.5 560 194.0",
+     "c": "stem",
+     "w": 2.3
+    },
+    {
+     "t": "path",
+     "d": "M560 194.0Q557 275.2 560 356.5",
+     "c": "stem",
+     "w": 3.9
+    },
+    {
+     "t": "path",
+     "d": "M560 356.5Q563 423.0 560 489.5",
+     "c": "stem",
+     "w": 4.5
+    },
+    {
+     "t": "path",
+     "d": "M560 489.5Q557 528.8 560 568.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 560,
+     "y": 149.0,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.3,
+     "d": "M560 177.0C506.9 173.0 495.1 151.0 442 143.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 143.0C394.0 143.0 394.0 105.5 346 105.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 105.5C296.5 105.5 305.5 88.5 256 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 88.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 105.5C296.5 105.5 305.5 122.5 256 122.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 122.5,
+     "a": 175,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 105.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M442 143.0C394.0 143.0 394.0 180.5 346 180.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 180.5C296.5 180.5 305.5 180.5 256 180.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 180.5,
+     "a": 180,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 180.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 143.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 33.0,
+     "v": "Store sessions",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 51.0,
+     "v": "3 of 3 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 75.0,
+     "v": "Product discovery",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 93.0,
+     "v": "product_list_viewed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 109.0,
+     "v": "as Product List Viewed",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 127.0,
+     "v": "products_searched",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 143.0,
+     "v": "as Products Searched",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 167.0,
+     "v": "Product page views",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 185.0,
+     "v": "product_viewed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 201.0,
+     "v": "as Product Viewed",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.1,
+     "d": "M560 356.5C506.9 352.5 495.1 330.5 442 322.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 322.5C394.0 322.5 394.0 322.5 346 322.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 322.5C296.5 322.5 305.5 305.5 256 305.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 305.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M346 322.5C296.5 322.5 305.5 339.5 246.1 339.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M243.1 335.5L249.1 343.5"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 322.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 322.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 250.0,
+     "v": "Average order value",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 268.0,
+     "v": "1 of 2 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 292.0,
+     "v": "Basket building",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 310.0,
+     "v": "coupon_applied",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 326.0,
+     "v": "as Coupon Applied",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 344.0,
+     "v": "recommendation_clicked",
+     "c": "ev-missing",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M560 194.0C613.1 190.0 624.9 168.0 678 160.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 160.0C726.0 160.0 726.0 105.5 774 105.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 105.5C823.5 105.5 814.5 88.5 864 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 88.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 105.5C823.5 105.5 814.5 122.5 864 122.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 122.5,
+     "a": 5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 105.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.9,
+     "d": "M678 160.0C726.0 160.0 726.0 214.5 774 214.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 214.5C823.5 214.5 814.5 180.5 864 180.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 180.5,
+     "a": -10,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 214.5C823.5 214.5 814.5 214.5 864 214.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 214.5,
+     "a": 0,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 214.5C823.5 214.5 814.5 248.5 864 248.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 248.5,
+     "a": 10,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 214.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 160.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 33.0,
+     "v": "Conversion rate",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 51.0,
+     "v": "5 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 75.0,
+     "v": "Add to cart",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 93.0,
+     "v": "product_added",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 109.0,
+     "v": "as Product Added",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 127.0,
+     "v": "cart_viewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 143.0,
+     "v": "as Cart Viewed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 167.0,
+     "v": "Checkout completion",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 185.0,
+     "v": "checkout_started",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 201.0,
+     "v": "as Checkout Started",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 219.0,
+     "v": "payment_info_entered",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 235.0,
+     "v": "as Payment Info Entered",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 253.0,
+     "v": "order_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 269.0,
+     "v": "as Order Completed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M560 489.5C613.1 485.5 624.9 463.5 678 455.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 455.5C726.0 455.5 726.0 390.5 774 390.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 390.5C823.5 390.5 814.5 373.5 864 373.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 373.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 390.5C823.5 390.5 814.5 407.5 873.9 407.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 403.5L876.9 411.5"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 390.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M678 455.5C726.0 455.5 726.0 450.5 774 450.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 450.5C823.5 450.5 814.5 450.5 864 450.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 450.5,
+     "a": 0,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 450.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 455.5C726.0 455.5 726.0 525.5 774 525.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 525.5C823.5 525.5 814.5 508.5 864 508.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 508.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 525.5C823.5 525.5 814.5 542.5 873.9 542.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 538.5L876.9 546.5"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 525.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 455.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 318.0,
+     "v": "Repeat purchase rate",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 336.0,
+     "v": "3 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 360.0,
+     "v": "Delivery experience",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 378.0,
+     "v": "order_shipped",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 394.0,
+     "v": "as Order Shipped",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 412.0,
+     "v": "order_delivered",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 437.0,
+     "v": "Returns",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 455.0,
+     "v": "return_requested",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 471.0,
+     "v": "as Order Refunded",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 495.0,
+     "v": "Re-engagement",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 513.0,
+     "v": "product_added_to_wishlist",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 529.0,
+     "v": "as Product Added to Wishlist",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 547.0,
+     "v": "email_clicked",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 538,
+     "y": 542.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 603.0,
+     "y": 477.5,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 568.0C556 582.0 544.4 595.0 534 605.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 568.0C564 582.0 594.8 595.0 618 605.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 568.0C556 582.0 507.2 594.0 472 604.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 568.0C564 582.0 584.0 598.0 600 608.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 568.0C556 582.0 518.0 595.0 490 605.0"
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 640.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 670.0,
+     "v": "Weekly orders delivered",
+     "c": "ns",
+     "a": "middle",
+     "z": 26
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 692.0,
+     "v": "Orders delivered to customers in a week, net of returns",
+     "c": "nsd",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 848,
+     "y": 622.0,
+     "w": 264,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 644.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 663.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 663.0,
+     "v": "Kilnworks",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 680.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 680.0,
+     "v": "Ecommerce",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 697.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 697.0,
+     "v": "12 of 15 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 714.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 714.0,
+     "v": "MT-DC50",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 642.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 646.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 664.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 668.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M8 686.0H20"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M17 682.0L23 690.0"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 690.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    }
+   ]
+  },
+  "narrow": {
+   "w": 360,
+   "h": 1373.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M22 170.0Q19 185.0 22 200.0",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M22 200.0Q25 315.5 22 431.0",
+     "c": "stem",
+     "w": 2.3
+    },
+    {
+     "t": "path",
+     "d": "M22 431.0Q19 554.8 22 678.5",
+     "c": "stem",
+     "w": 3.9
+    },
+    {
+     "t": "path",
+     "d": "M22 678.5Q25 800.8 22 923.2",
+     "c": "stem",
+     "w": 4.5
+    },
+    {
+     "t": "path",
+     "d": "M22 923.2Q19 969.1 22 1015.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 22,
+     "y": 172.0,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.3,
+     "d": "M22 200.0C42.7 196.0 47.3 174.0 68 166.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 166.0C95.0 166.0 95.0 128.5 122 128.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 128.5C147.3 128.5 142.7 111.5 168 111.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 111.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 128.5C147.3 128.5 142.7 145.5 168 145.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 145.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 128.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 166.0C95.0 166.0 95.0 203.5 122 203.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 203.5C147.3 203.5 142.7 203.5 168 203.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 203.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 203.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 166.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 56.0,
+     "v": "Store sessions",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 74.0,
+     "v": "3 of 3 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 98.0,
+     "v": "Product discovery",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 116.0,
+     "v": "product_list_viewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 132.0,
+     "v": "as Product List Viewed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 150.0,
+     "v": "products_searched",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 166.0,
+     "v": "as Products Searched",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 190.0,
+     "v": "Product page views",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 208.0,
+     "v": "product_viewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 224.0,
+     "v": "as Product Viewed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M22 431.0C42.7 427.0 47.3 405.0 68 397.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 397.0C95.0 397.0 95.0 342.5 122 342.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 342.5C147.3 342.5 142.7 325.5 168 325.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 325.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 342.5C147.3 342.5 142.7 359.5 168 359.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 359.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 342.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.9,
+     "d": "M68 397.0C95.0 397.0 95.0 451.5 122 451.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 451.5C147.3 451.5 142.7 417.5 168 417.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 417.5,
+     "a": -18,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 451.5C147.3 451.5 142.7 451.5 168 451.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 451.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 451.5C147.3 451.5 142.7 485.5 168 485.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 485.5,
+     "a": 18,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 451.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 397.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 270.0,
+     "v": "Conversion rate",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 288.0,
+     "v": "5 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 312.0,
+     "v": "Add to cart",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 330.0,
+     "v": "product_added",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 346.0,
+     "v": "as Product Added",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 364.0,
+     "v": "cart_viewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 380.0,
+     "v": "as Cart Viewed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 404.0,
+     "v": "Checkout completion",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 422.0,
+     "v": "checkout_started",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 438.0,
+     "v": "as Checkout Started",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 456.0,
+     "v": "payment_info_entered",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 472.0,
+     "v": "as Payment Info Enter…",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 490.0,
+     "v": "order_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 506.0,
+     "v": "as Order Completed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.1,
+     "d": "M22 678.5C42.7 674.5 47.3 652.5 68 644.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 644.5C95.0 644.5 95.0 644.5 122 644.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 644.5C147.3 644.5 142.7 627.5 168 627.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 627.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 644.5C147.3 644.5 142.7 661.5 176.1 661.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 657.5L179.1 665.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 644.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 644.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 552.0,
+     "v": "Average order",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 572.0,
+     "v": "value",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 590.0,
+     "v": "1 of 2 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 614.0,
+     "v": "Basket building",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 632.0,
+     "v": "coupon_applied",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 648.0,
+     "v": "as Coupon Applied",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 666.0,
+     "v": "recommendation_",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 682.0,
+     "v": "clicked",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M22 923.2C42.7 919.2 47.3 897.2 68 889.2"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 889.2C95.0 889.2 95.0 821.5 122 821.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 821.5C147.3 821.5 142.7 804.5 168 804.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 804.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 821.5C147.3 821.5 142.7 838.5 176.1 838.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 834.5L179.1 842.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 821.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 889.2C95.0 889.2 95.0 881.5 122 881.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 881.5C147.3 881.5 142.7 881.5 168 881.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 881.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 881.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 889.2C95.0 889.2 95.0 964.5 122 964.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 964.5C147.3 964.5 142.7 939.5 168 939.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 939.5,
+     "a": -14,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 964.5C147.3 964.5 142.7 989.5 176.1 989.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 985.5L179.1 993.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 964.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 889.2,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 729.0,
+     "v": "Repeat purchase",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 749.0,
+     "v": "rate",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 767.0,
+     "v": "3 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 791.0,
+     "v": "Delivery experience",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 809.0,
+     "v": "order_shipped",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 825.0,
+     "v": "as Order Shipped",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 843.0,
+     "v": "order_delivered",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 868.0,
+     "v": "Returns",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 886.0,
+     "v": "return_requested",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 902.0,
+     "v": "as Order Refunded",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 926.0,
+     "v": "Re-engagement",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 944.0,
+     "v": "product_added_to_",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 960.0,
+     "v": "wishlist",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 976.0,
+     "v": "as Product Added to W…",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 994.0,
+     "v": "email_clicked",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 0,
+     "y": 989.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 29.0,
+     "y": 911.2,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 1015.0C18 1029.0 17.7 1042.0 14.8 1052.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 1015.0C26 1029.0 43.6 1042.0 58 1052.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 1015.0C18 1029.0 9.5 1041.0 1.2 1051.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 1015.0C26 1029.0 38.8 1045.0 50 1055.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 1015.0C18 1029.0 11.4 1042.0 4.4 1052.0"
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1081.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1107.0,
+     "v": "Weekly orders delivered",
+     "c": "ns",
+     "a": "start",
+     "z": 22
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1129.0,
+     "v": "Orders delivered to customers in a week, net of",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1147.0,
+     "v": "returns",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 1183.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1187.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 1205.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1209.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M4 1227.0H16"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M13 1223.0L19 1231.0"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1231.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 4,
+     "y": 1249.0,
+     "w": 352,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1271.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1290.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1290.0,
+     "v": "Kilnworks",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1307.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1307.0,
+     "v": "Ecommerce",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1324.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1324.0,
+     "v": "12 of 15 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1341.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1341.0,
+     "v": "MT-DC50",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    }
+   ]
+  }
+ }
+}

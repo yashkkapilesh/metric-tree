@@ -1,0 +1,12 @@
+{
+  "events": {
+    "user.signed_up": {"volume_30d": 1420},
+    "api_key.created": {"volume_30d": 1105},
+    "cli.installed": {"volume_30d": 610},
+    "request.succeeded": {"volume_30d": 48200000},
+    "request.failed": {"volume_30d": 312000},
+    "endpoint.created": {"volume_30d": 2240},
+    "delivery.replayed": {"volume_30d": 5100},
+    "docs.searched": {"volume_30d": 8800}
+  }
+}

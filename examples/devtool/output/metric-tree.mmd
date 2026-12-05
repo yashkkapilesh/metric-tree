@@ -1,0 +1,27 @@
+flowchart TD
+  ns(["Weekly active integrations"])
+  ns --> m0["Activated projects"]
+  m0 --> m0d0("Developer sign-ups")
+  m0d0 --> m0d0e0["signup_completed"]:::logged
+  m0 --> m0d1("Time to first call")
+  m0d1 --> m0d1e0["api_key_created"]:::logged
+  m0d1 --> m0d1e1["sdk_installed"]:::logged
+  m0d1 --> m0d1e2["first_api_call"]:::missing
+  ns --> m1["Production usage"]
+  m1 --> m1d0("API reliability")
+  m1d0 --> m1d0e0["api_call_succeeded"]:::logged
+  m1d0 --> m1d0e1["api_call_failed"]:::logged
+  m1 --> m1d1("Feature breadth")
+  m1d1 --> m1d1e0["webhook_configured"]:::logged
+  m1d1 --> m1d1e1["production_enabled"]:::missing
+  ns --> m2["Team adoption"]
+  m2 --> m2d0("Teammates")
+  m2d0 --> m2d0e0["teammate_invited"]:::missing
+  ns --> m3["Paid usage"]
+  m3 --> m3d0("Plan limits")
+  m3d0 --> m3d0e0["usage_limit_reached"]:::missing
+  m3d0 --> m3d0e1["plan_upgraded"]:::missing
+  classDef logged fill:#6E4A2A,color:#ffffff,stroke:#5B3A1E
+  classDef silent fill:#FBF8F2,color:#555555,stroke:#5B3A1E
+  classDef missing fill:#FFFFFF,color:#B3261E,stroke:#B3261E,stroke-dasharray:4 3
+  classDef unchecked fill:#FBF8F2,color:#111111,stroke:#5B3A1E,stroke-dasharray:3 2

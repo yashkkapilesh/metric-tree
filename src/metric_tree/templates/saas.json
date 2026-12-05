@@ -1,0 +1,364 @@
+{
+ "id": "saas",
+ "name": "B2B SaaS",
+ "order": 1,
+ "keywords": {
+  "saas": 3,
+  "b2b": 3,
+  "workspace": 2,
+  "seat": 2,
+  "seats": 2,
+  "team": 1,
+  "teams": 1,
+  "admin": 1,
+  "trial": 2,
+  "free trial": 2,
+  "mrr": 3,
+  "arr": 3,
+  "enterprise": 2,
+  "collaboration": 2,
+  "collaborate": 2,
+  "integration": 1,
+  "dashboard": 1,
+  "per user": 2,
+  "per seat": 3,
+  "onboarding": 1,
+  "account": 1
+ },
+ "north_star": {
+  "id": "weekly_active_teams",
+  "name": "Weekly active teams",
+  "definition": "Teams with three or more members doing the core action in the last 7 days",
+  "formula": "new activated teams + retained teams + expanded accounts - churned teams"
+ },
+ "metrics": [
+  {
+   "id": "activated_teams",
+   "name": "New activated teams",
+   "definition": "Teams that reach the core action within 14 days of sign-up",
+   "drivers": [
+    {
+     "id": "signup",
+     "name": "Trial sign-ups",
+     "keywords": [
+      "signup",
+      "sign",
+      "trial",
+      "register",
+      "landing",
+      "pricing",
+      "acquisition"
+     ],
+     "events": [
+      {
+       "name": "signup_completed",
+       "aliases": [
+        "sign_up",
+        "signed_up",
+        "user_signed_up",
+        "account_created",
+        "registration_completed",
+        "user_registered"
+       ]
+      },
+      {
+       "name": "trial_started",
+       "aliases": [
+        "start_trial",
+        "trial_activated"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "onboarding",
+     "name": "Onboarding completion",
+     "keywords": [
+      "onboarding",
+      "setup",
+      "template",
+      "checklist",
+      "first",
+      "import",
+      "wizard"
+     ],
+     "events": [
+      {
+       "name": "onboarding_completed",
+       "aliases": [
+        "onboarding_finished",
+        "setup_completed"
+       ]
+      },
+      {
+       "name": "first_project_created",
+       "aliases": [
+        "project_created",
+        "first_board_created",
+        "board_created"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "invites",
+     "name": "Teammate invites",
+     "keywords": [
+      "invite",
+      "teammate",
+      "member",
+      "share",
+      "colleague"
+     ],
+     "events": [
+      {
+       "name": "teammate_invited",
+       "aliases": [
+        "user_invited",
+        "invite_sent",
+        "member_invited"
+       ]
+      },
+      {
+       "name": "invite_accepted",
+       "aliases": [
+        "invitation_accepted",
+        "member_joined"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "retained_teams",
+   "name": "Retained teams",
+   "definition": "Teams active this week that were also active last week",
+   "drivers": [
+    {
+     "id": "habit",
+     "name": "Core workflow habit",
+     "keywords": [
+      "daily",
+      "weekly",
+      "workflow",
+      "task",
+      "plan",
+      "update",
+      "status",
+      "habit"
+     ],
+     "events": [
+      {
+       "name": "session_started",
+       "aliases": [
+        "app_opened",
+        "user_logged_in",
+        "login",
+        "signed_in"
+       ]
+      },
+      {
+       "name": "task_completed",
+       "aliases": [
+        "item_completed",
+        "core_action_completed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "collaboration",
+     "name": "Collaboration depth",
+     "keywords": [
+      "comment",
+      "mention",
+      "share",
+      "review",
+      "feedback",
+      "collaborate",
+      "collaboration"
+     ],
+     "events": [
+      {
+       "name": "comment_added",
+       "aliases": [
+        "comment_created",
+        "comment_posted"
+       ]
+      },
+      {
+       "name": "item_shared",
+       "aliases": [
+        "link_shared",
+        "document_shared",
+        "board_shared"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "integrations",
+     "name": "Integrations connected",
+     "keywords": [
+      "integration",
+      "slack",
+      "github",
+      "calendar",
+      "sync",
+      "connect",
+      "api"
+     ],
+     "events": [
+      {
+       "name": "integration_connected",
+       "aliases": [
+        "integration_added",
+        "integration_enabled",
+        "app_installed"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "expanded_accounts",
+   "name": "Expanded accounts",
+   "definition": "Accounts that convert to paid or add seats and plans",
+   "drivers": [
+    {
+     "id": "paid_conversion",
+     "name": "Paid conversion",
+     "keywords": [
+      "paid",
+      "pricing",
+      "billing",
+      "checkout",
+      "upgrade",
+      "plan",
+      "convert"
+     ],
+     "events": [
+      {
+       "name": "subscription_started",
+       "aliases": [
+        "subscription_created",
+        "trial_converted",
+        "plan_purchased"
+       ]
+      },
+      {
+       "name": "checkout_completed",
+       "aliases": [
+        "payment_completed",
+        "payment_succeeded"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "seat_expansion",
+     "name": "Seat and plan expansion",
+     "keywords": [
+      "seat",
+      "seats",
+      "upgrade",
+      "tier",
+      "expansion",
+      "enterprise",
+      "admin"
+     ],
+     "events": [
+      {
+       "name": "seat_added",
+       "aliases": [
+        "seats_increased",
+        "license_added"
+       ]
+      },
+      {
+       "name": "plan_upgraded",
+       "aliases": [
+        "upgrade_completed",
+        "plan_changed"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "churned_teams",
+   "name": "Churned teams",
+   "definition": "Teams that cancel or stop using the product",
+   "drivers": [
+    {
+     "id": "cancellations",
+     "name": "Cancellations",
+     "keywords": [
+      "cancel",
+      "churn",
+      "downgrade",
+      "renewal",
+      "retention"
+     ],
+     "events": [
+      {
+       "name": "subscription_cancelled",
+       "aliases": [
+        "subscription_canceled",
+        "plan_cancelled",
+        "cancel_completed"
+       ]
+      },
+      {
+       "name": "plan_downgraded",
+       "aliases": [
+        "downgrade_completed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "support_friction",
+     "name": "Support friction",
+     "keywords": [
+      "support",
+      "help",
+      "ticket",
+      "error",
+      "bug",
+      "chat"
+     ],
+     "events": [
+      {
+       "name": "support_ticket_created",
+       "aliases": [
+        "ticket_created",
+        "help_requested"
+       ]
+      },
+      {
+       "name": "error_shown",
+       "aliases": [
+        "error_displayed",
+        "app_error"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  }
+ ]
+}

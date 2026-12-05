@@ -1,0 +1,377 @@
+{
+ "id": "marketplace",
+ "name": "Marketplace",
+ "order": 2,
+ "keywords": {
+  "marketplace": 4,
+  "two-sided": 4,
+  "buyer": 2,
+  "buyers": 2,
+  "seller": 2,
+  "sellers": 2,
+  "host": 2,
+  "hosts": 2,
+  "guest": 1,
+  "listing": 2,
+  "listings": 2,
+  "booking": 2,
+  "bookings": 2,
+  "supply": 2,
+  "demand": 1,
+  "provider": 1,
+  "providers": 1,
+  "commission": 3,
+  "take rate": 3,
+  "gmv": 3,
+  "liquidity": 3,
+  "rent": 1,
+  "rental": 1
+ },
+ "north_star": {
+  "id": "weekly_completed_transactions",
+  "name": "Weekly completed transactions",
+  "definition": "Transactions between a buyer and a seller that complete without a dispute in a week",
+  "formula": "active buyers x match rate x completion rate, limited by active listings"
+ },
+ "metrics": [
+  {
+   "id": "active_buyers",
+   "name": "Active buyers",
+   "definition": "Buyers who search or browse at least once a week",
+   "drivers": [
+    {
+     "id": "buyer_acquisition",
+     "name": "Buyer acquisition",
+     "keywords": [
+      "buyer",
+      "guest",
+      "signup",
+      "install",
+      "acquisition",
+      "referral"
+     ],
+     "events": [
+      {
+       "name": "buyer_signed_up",
+       "aliases": [
+        "signup_completed",
+        "guest_signed_up",
+        "user_signed_up",
+        "account_created"
+       ]
+      },
+      {
+       "name": "app_installed",
+       "aliases": [
+        "app_first_open",
+        "first_open"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "discovery",
+     "name": "Search and discovery",
+     "keywords": [
+      "search",
+      "filter",
+      "browse",
+      "map",
+      "discover",
+      "category",
+      "recommend"
+     ],
+     "events": [
+      {
+       "name": "search_performed",
+       "aliases": [
+        "searched",
+        "search_submitted",
+        "products_searched"
+       ]
+      },
+      {
+       "name": "listing_viewed",
+       "aliases": [
+        "item_viewed",
+        "product_viewed",
+        "boat_viewed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "intent",
+     "name": "Purchase intent",
+     "keywords": [
+      "save",
+      "favorite",
+      "wishlist",
+      "message",
+      "contact",
+      "question"
+     ],
+     "events": [
+      {
+       "name": "listing_saved",
+       "aliases": [
+        "favorite_added",
+        "item_saved",
+        "wishlist_added"
+       ]
+      },
+      {
+       "name": "seller_contacted",
+       "aliases": [
+        "message_sent",
+        "host_contacted"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "active_listings",
+   "name": "Active listings",
+   "definition": "Listings that are bookable this week",
+   "drivers": [
+    {
+     "id": "seller_onboarding",
+     "name": "Seller onboarding",
+     "keywords": [
+      "seller",
+      "host",
+      "provider",
+      "verify",
+      "verification",
+      "identity",
+      "onboarding",
+      "payout"
+     ],
+     "events": [
+      {
+       "name": "seller_signed_up",
+       "aliases": [
+        "seller_registered",
+        "host_signed_up",
+        "provider_signed_up"
+       ]
+      },
+      {
+       "name": "seller_verified",
+       "aliases": [
+        "identity_verified",
+        "kyc_completed",
+        "host_verified"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "listing_creation",
+     "name": "Listing creation",
+     "keywords": [
+      "listing",
+      "photo",
+      "price",
+      "pricing",
+      "publish",
+      "describe"
+     ],
+     "events": [
+      {
+       "name": "listing_created",
+       "aliases": [
+        "listing_published",
+        "item_listed"
+       ]
+      },
+      {
+       "name": "listing_updated",
+       "aliases": [
+        "listing_edited"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "availability",
+     "name": "Availability",
+     "keywords": [
+      "availability",
+      "calendar",
+      "schedule",
+      "inventory",
+      "stock",
+      "instant"
+     ],
+     "events": [
+      {
+       "name": "availability_updated",
+       "aliases": [
+        "calendar_updated",
+        "inventory_updated"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "match_rate",
+   "name": "Match rate",
+   "definition": "Share of buyer requests that turn into a paid booking",
+   "drivers": [
+    {
+     "id": "request",
+     "name": "Requests and checkout",
+     "keywords": [
+      "book",
+      "booking",
+      "request",
+      "checkout",
+      "reserve",
+      "order"
+     ],
+     "events": [
+      {
+       "name": "checkout_started",
+       "aliases": [
+        "booking_started"
+       ]
+      },
+      {
+       "name": "booking_requested",
+       "aliases": [
+        "order_placed",
+        "reservation_requested"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "acceptance",
+     "name": "Seller acceptance",
+     "keywords": [
+      "accept",
+      "acceptance",
+      "response",
+      "respond",
+      "confirm",
+      "decline"
+     ],
+     "events": [
+      {
+       "name": "booking_accepted",
+       "aliases": [
+        "order_accepted",
+        "request_accepted",
+        "reservation_confirmed"
+       ]
+      },
+      {
+       "name": "booking_declined",
+       "aliases": [
+        "request_declined",
+        "order_rejected"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "payment",
+     "name": "Payment",
+     "keywords": [
+      "payment",
+      "pay",
+      "card",
+      "deposit",
+      "escrow",
+      "fee"
+     ],
+     "events": [
+      {
+       "name": "payment_completed",
+       "aliases": [
+        "payment_succeeded",
+        "charge_succeeded"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "transaction_quality",
+   "name": "Transaction quality",
+   "definition": "Completed transactions without disputes, refunds or bad reviews",
+   "drivers": [
+    {
+     "id": "fulfilment",
+     "name": "Fulfilment",
+     "keywords": [
+      "complete",
+      "deliver",
+      "delivery",
+      "trip",
+      "return",
+      "check-in",
+      "fulfil"
+     ],
+     "events": [
+      {
+       "name": "transaction_completed",
+       "aliases": [
+        "order_completed",
+        "booking_completed",
+        "order_delivered",
+        "trip_completed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "trust",
+     "name": "Trust and reviews",
+     "keywords": [
+      "review",
+      "rating",
+      "trust",
+      "dispute",
+      "refund",
+      "insurance",
+      "safety"
+     ],
+     "events": [
+      {
+       "name": "review_submitted",
+       "aliases": [
+        "rating_submitted",
+        "review_left"
+       ]
+      },
+      {
+       "name": "dispute_opened",
+       "aliases": [
+        "refund_requested",
+        "claim_opened"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+metric-tree  product.md + events.json  (Marketplace)
+
+Weekly completed rentals is 68% measurable
+13 of 19 events in the Marketplace tree are logged. 6 events are missing, so
+Availability can't be measured at all. 3 logged events feed no metric.
+
+        68%  of leaves logged
+          6  events missing or silent
+    1 of 11  drivers with no signal
+          3  logged events that feed no metric
+
+Weekly completed rentals  (north star)
+├─ Active buyers                                                             4/6
+│  ├─ Buyer acquisition
+│  │  · buyer_signed_up                                                   logged
+│  │  · app_installed                                                 not logged
+│  ├─ Search and discovery
+│  │  · search_performed                                                  logged
+│  │  · listing_viewed                                                    logged
+│  └─ Purchase intent
+│     · listing_saved                                                     logged
+│     · seller_contacted                                              not logged
+├─ Active listings                                                           3/5
+│  ├─ Seller onboarding
+│  │  · seller_signed_up                                                  logged
+│  │  · seller_verified                                               not logged
+│  ├─ Listing creation
+│  │  · listing_created                                                   logged
+│  │  · listing_updated                                                   logged
+│  └─ Availability
+│     · availability_updated                                          not logged
+├─ Match rate                                                                4/5
+│  ├─ Requests and checkout
+│  │  · checkout_started                                              not logged
+│  │  · booking_requested                                                 logged
+│  ├─ Seller acceptance
+│  │  · booking_accepted                                                  logged
+│  │  · booking_declined                                                  logged
+│  └─ Payment
+│     · payment_completed                                                 logged
+└─ Transaction quality                                                       2/3
+   ├─ Fulfilment
+   │  · transaction_completed                                             logged
+   └─ Trust and reviews
+      · review_submitted                                                  logged
+      · dispute_opened                                                not logged
+
+Logged events that feed no metric (3)
+  Map Panned, Date Picker Opened, Referral Link Copied
+
+Features
+  Instant book for verified hosts so renters sk…  Seller onboarding
+  Identity verification and a damage deposit he…  Seller onboarding
+  Map search with harbour filters and saved boa…  Search and discovery
+  Host calendar sync with Google Calendar to ke…  Availability
+  Two-way reviews after every trip                Fulfilment
+  A referral credit for renters who bring a fri…  Buyer acquisition
+
+What to log next
+  1. Instrument availability.
+     Log availability_updated. Until then active listings has no signal from
+     availability.
+  2. Fill the gaps in half-measured drivers.
+     Add app_installed, seller_contacted, seller_verified and 2 more to complete
+     drivers you already track.
+  3. Connect or retire 3 orphan events.
+     They are logged but feed no metric in the tree. Likely homes: Map Panned
+     under Search and discovery; Referral Link Copied under Buyer acquisition.

@@ -1,0 +1,287 @@
+{
+ "id": "ecommerce",
+ "name": "Ecommerce",
+ "order": 4,
+ "keywords": {
+  "ecommerce": 4,
+  "e-commerce": 4,
+  "shop": 2,
+  "store": 2,
+  "storefront": 3,
+  "cart": 3,
+  "checkout": 2,
+  "product": 1,
+  "products": 1,
+  "catalog": 2,
+  "catalogue": 2,
+  "order": 1,
+  "orders": 1,
+  "shipping": 2,
+  "delivery": 1,
+  "returns": 2,
+  "aov": 3,
+  "basket": 2,
+  "dtc": 3,
+  "merchandise": 2,
+  "sku": 3
+ },
+ "north_star": {
+  "id": "weekly_orders_delivered",
+  "name": "Weekly orders delivered",
+  "definition": "Orders delivered to customers in a week, net of returns",
+  "formula": "store sessions x conversion rate x (1 + repeat purchase rate) - returns"
+ },
+ "metrics": [
+  {
+   "id": "store_traffic",
+   "name": "Store sessions",
+   "definition": "Sessions that view at least one product",
+   "drivers": [
+    {
+     "id": "discovery",
+     "name": "Product discovery",
+     "keywords": [
+      "browse",
+      "category",
+      "collection",
+      "search",
+      "filter",
+      "catalog",
+      "catalogue"
+     ],
+     "events": [
+      {
+       "name": "product_list_viewed",
+       "aliases": [
+        "category_viewed",
+        "collection_viewed"
+       ]
+      },
+      {
+       "name": "products_searched",
+       "aliases": [
+        "search_performed",
+        "searched"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "product_page",
+     "name": "Product page views",
+     "keywords": [
+      "product",
+      "page",
+      "photo",
+      "detail",
+      "size",
+      "review"
+     ],
+     "events": [
+      {
+       "name": "product_viewed",
+       "aliases": [
+        "item_viewed",
+        "pdp_viewed"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "conversion",
+   "name": "Conversion rate",
+   "definition": "Share of sessions that end in an order",
+   "drivers": [
+    {
+     "id": "cart",
+     "name": "Add to cart",
+     "keywords": [
+      "cart",
+      "basket",
+      "bag",
+      "add"
+     ],
+     "events": [
+      {
+       "name": "product_added",
+       "aliases": [
+        "add_to_cart",
+        "added_to_cart",
+        "cart_item_added"
+       ]
+      },
+      {
+       "name": "cart_viewed",
+       "aliases": [
+        "basket_viewed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "checkout",
+     "name": "Checkout completion",
+     "keywords": [
+      "checkout",
+      "payment",
+      "shipping",
+      "address",
+      "pay",
+      "express"
+     ],
+     "events": [
+      {
+       "name": "checkout_started",
+       "aliases": [
+        "begin_checkout"
+       ]
+      },
+      {
+       "name": "payment_info_entered",
+       "aliases": [
+        "payment_info_added",
+        "add_payment_info"
+       ]
+      },
+      {
+       "name": "order_completed",
+       "aliases": [
+        "purchase",
+        "purchase_completed",
+        "order_placed"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "order_value",
+   "name": "Average order value",
+   "definition": "Revenue per order before returns",
+   "drivers": [
+    {
+     "id": "basket",
+     "name": "Basket building",
+     "keywords": [
+      "bundle",
+      "recommend",
+      "upsell",
+      "cross-sell",
+      "coupon",
+      "discount",
+      "gift"
+     ],
+     "events": [
+      {
+       "name": "coupon_applied",
+       "aliases": [
+        "promo_applied",
+        "discount_applied"
+       ]
+      },
+      {
+       "name": "recommendation_clicked",
+       "aliases": [
+        "product_clicked",
+        "upsell_accepted"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "repeat_customers",
+   "name": "Repeat purchase rate",
+   "definition": "Customers who order again within 90 days",
+   "drivers": [
+    {
+     "id": "delivery",
+     "name": "Delivery experience",
+     "keywords": [
+      "delivery",
+      "shipping",
+      "tracking",
+      "ship",
+      "fulfilment",
+      "fulfillment"
+     ],
+     "events": [
+      {
+       "name": "order_shipped",
+       "aliases": [
+        "shipment_created",
+        "order_fulfilled"
+       ]
+      },
+      {
+       "name": "order_delivered",
+       "aliases": [
+        "delivery_confirmed"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "returns",
+     "name": "Returns",
+     "keywords": [
+      "return",
+      "returns",
+      "refund",
+      "exchange"
+     ],
+     "events": [
+      {
+       "name": "return_requested",
+       "aliases": [
+        "order_refunded",
+        "order_returned",
+        "refund_requested"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "reengagement",
+     "name": "Re-engagement",
+     "keywords": [
+      "email",
+      "newsletter",
+      "wishlist",
+      "loyalty",
+      "reward",
+      "subscribe"
+     ],
+     "events": [
+      {
+       "name": "product_added_to_wishlist",
+       "aliases": [
+        "wishlist_added",
+        "wishlist_product_added"
+       ]
+      },
+      {
+       "name": "email_clicked",
+       "aliases": [
+        "email_link_clicked",
+        "newsletter_clicked"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  }
+ ]
+}

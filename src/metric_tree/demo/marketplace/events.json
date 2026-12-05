@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "events": [
+      {"name": "Guest Signed Up", "description": "Renter account created", "volume": 2310},
+      {"name": "Search Performed", "volume": 40210},
+      {"name": "Boat Viewed", "volume": 61900},
+      {"name": "Favorite Added", "volume": 5120},
+      {"name": "Host Signed Up", "volume": 140},
+      {"name": "Listing Published", "volume": 96},
+      {"name": "Listing Edited", "volume": 410},
+      {"name": "Booking Requested", "volume": 1880},
+      {"name": "Booking Accepted", "volume": 1210},
+      {"name": "Booking Declined", "volume": 402},
+      {"name": "Payment Succeeded", "volume": 1190},
+      {"name": "Trip Completed", "volume": 1104},
+      {"name": "Review Left", "volume": 512},
+      {"name": "Map Panned", "volume": 90100},
+      {"name": "Date Picker Opened", "volume": 30020},
+      {"name": "Referral Link Copied", "volume": 210}
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+metric-tree  product.md + events.json  (Developer tool)
+
+Weekly active integrations is 55% measurable
+6 of 11 events in the Developer tool tree are logged. 5 events are missing, so
+Teammates and Plan limits can't be measured at all. 2 logged events feed no
+metric.
+
+        55%  of leaves logged
+          5  events missing or silent
+     2 of 6  drivers with no signal
+          2  logged events that feed no metric
+
+Weekly active integrations  (north star)
+├─ Activated projects                                                        3/4
+│  ├─ Developer sign-ups
+│  │  · signup_completed                                                  logged
+│  └─ Time to first call
+│     · api_key_created                                                   logged
+│     · sdk_installed                                                     logged
+│     · first_api_call                                                not logged
+├─ Production usage                                                          3/4
+│  ├─ API reliability
+│  │  · api_call_succeeded                                                logged
+│  │  · api_call_failed                                                   logged
+│  └─ Feature breadth
+│     · webhook_configured                                                logged
+│     · production_enabled                                            not logged
+├─ Team adoption                                                             0/1
+│  └─ Teammates
+│     · teammate_invited                                              not logged
+└─ Paid usage                                                                0/2
+   └─ Plan limits
+      · usage_limit_reached                                           not logged
+      · plan_upgraded                                                 not logged
+
+Logged events that feed no metric (2)
+  docs.searched, delivery.replayed
+
+Features
+  A five-minute quickstart that gets a first si…  Time to first call
+  Delivery logs with replay for failed requests   API reliability
+  Organization accounts with roles so a whole t…  Teammates
+  Alerts when a project hits its monthly reques…  API reliability
+
+What to log next
+  1. Instrument teammates.
+     Log teammate_invited. Until then team adoption has no signal from
+     teammates.
+  2. Instrument plan limits.
+     Log usage_limit_reached and plan_upgraded. Until then paid usage has no
+     signal from plan limits.
+  3. Fill the gaps in half-measured drivers.
+     Add first_api_call and production_enabled to complete drivers you already
+     track.
+  4. Connect or retire 2 orphan events.
+     They are logged but feed no metric in the tree. Likely homes: docs.searched
+     under Developer sign-ups.

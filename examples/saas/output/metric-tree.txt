@@ -1,0 +1,78 @@
+metric-tree  product.md + events.csv  (B2B SaaS)
+
+Weekly active teams is 58% measurable
+11 of 19 events in the B2B SaaS tree are logged. 7 events are missing, so
+Integrations connected and Seat and plan expansion can't be measured at all. 1
+event is in the schema but never fired. 8 logged events feed no metric.
+
+        58%  of leaves logged
+          8  events missing or silent
+    2 of 10  drivers with no signal
+          8  logged events that feed no metric
+
+Weekly active teams  (north star)
+├─ New activated teams                                                       5/6
+│  ├─ Trial sign-ups
+│  │  · signup_completed                                                  logged
+│  │  · trial_started                                                     logged
+│  ├─ Onboarding completion
+│  │  · onboarding_completed                                              logged
+│  │  · first_project_created                                             logged
+│  └─ Teammate invites
+│     · teammate_invited                                                  logged
+│     · invite_accepted                                               not logged
+├─ Retained teams                                                            3/5
+│  ├─ Core workflow habit
+│  │  · session_started                                                   logged
+│  │  · task_completed                                                    logged
+│  ├─ Collaboration depth
+│  │  · comment_added                                                     logged
+│  │  · item_shared                                                   not logged
+│  └─ Integrations connected
+│     · integration_connected                                         not logged
+├─ Expanded accounts                                                         1/4
+│  ├─ Paid conversion
+│  │  · subscription_started                                              logged
+│  │  · checkout_completed                                            not logged
+│  └─ Seat and plan expansion
+│     · seat_added                                                    not logged
+│     · plan_upgraded                                                never fired
+└─ Churned teams                                                             2/4
+   ├─ Cancellations
+   │  · subscription_cancelled                                            logged
+   │  · plan_downgraded                                               not logged
+   └─ Support friction
+      · support_ticket_created                                            logged
+      · error_shown                                                   not logged
+
+Logged events that feed no metric (8)
+  Card Moved, Card Created, Filter Applied, Search Performed, Digest Opened,
+  Sprint Started, Theme Toggled, Export Clicked
+
+Features
+  Guided onboarding checklist with sprint templ…  Onboarding completion
+  Slack and GitHub integrations that sync statu…  Integrations connected
+  Inline comments and @mentions on every card f…  Collaboration depth
+  Seat management for admins, with upgrade prom…  Seat and plan expansion
+  A cancellation survey that offers a pause ins…  Cancellations
+  Dark mode for the board                         no driver
+  Weekly email digest of what moved               Core workflow habit
+
+What to log next
+  1. Instrument integrations connected.
+     Log integration_connected. Until then retained teams has no signal from
+     integrations connected.
+  2. Instrument seat and plan expansion.
+     Log seat_added and plan_upgraded. Until then expanded accounts has no
+     signal from seat and plan expansion.
+  3. Fill the gaps in half-measured drivers.
+     Add invite_accepted, item_shared, checkout_completed and 2 more to complete
+     drivers you already track.
+  4. Check why 1 event never fires.
+     Plan Upgraded is in the schema with zero volume. Either the tracking call
+     is broken or the feature is unused.
+  5. Connect or retire 8 orphan events.
+     They are logged but feed no metric in the tree.
+  6. Give 1 feature a metric.
+     Dark mode for the board does not map to any driver. Name the input metric
+     each one should move before you build it.

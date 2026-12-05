@@ -1,0 +1,2862 @@
+{
+ "tool": "metric-tree",
+ "version": "0.1.0",
+ "product": "Moorings",
+ "sources": [
+  "product.md",
+  "events.json"
+ ],
+ "sheet": "MT-474C",
+ "model": {
+  "id": "marketplace",
+  "name": "Marketplace",
+  "chosen_by": "stated in the description",
+  "scores": [
+   {
+    "id": "marketplace",
+    "name": "Marketplace",
+    "score": 42.0,
+    "signals": [
+     [
+      "matching events",
+      13
+     ],
+     [
+      "host",
+      3
+     ],
+     [
+      "hosts",
+      3
+     ],
+     [
+      "booking",
+      2
+     ],
+     [
+      "marketplace",
+      2
+     ],
+     [
+      "rental",
+      2
+     ],
+     [
+      "commission",
+      1
+     ],
+     [
+      "listing",
+      1
+     ],
+     [
+      "rent",
+      1
+     ],
+     [
+      "two-sided",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "devtool",
+    "name": "Developer tool",
+    "score": 2.0,
+    "signals": [
+     [
+      "request",
+      1
+     ],
+     [
+      "requests",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "saas",
+    "name": "B2B SaaS",
+    "score": 0.5,
+    "signals": [
+     [
+      "matching events",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "ecommerce",
+    "name": "Ecommerce",
+    "score": 0.5,
+    "signals": [
+     [
+      "matching events",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "consumer_subscription",
+    "name": "Consumer subscription",
+    "score": 0.0,
+    "signals": []
+   }
+  ]
+ },
+ "finding": "Weekly completed rentals is 68% measurable",
+ "hero": "68%",
+ "context": "13 of 19 events in the Marketplace tree are logged. 6 events are missing, so Availability can't be measured at all. 3 logged events feed no metric.",
+ "summary": {
+  "leaves": 19,
+  "logged": 13,
+  "silent": 0,
+  "missing": 6,
+  "unchecked": 0,
+  "measurability": 0.6842,
+  "metrics": 4,
+  "drivers": 11,
+  "unmeasurable_drivers": 1,
+  "schema_events": 16,
+  "orphans": 3,
+  "features": 6,
+  "unlinked_features": 0
+ },
+ "tree": {
+  "id": "weekly_completed_transactions",
+  "name": "Weekly completed rentals",
+  "definition": "Transactions between a buyer and a seller that complete without a dispute in a week",
+  "formula": "active buyers x match rate x completion rate, limited by active listings",
+  "metrics": [
+   {
+    "id": "active_buyers",
+    "name": "Active buyers",
+    "definition": "Buyers who search or browse at least once a week",
+    "status": "partly measured",
+    "logged": 4,
+    "leaves": 6,
+    "drivers": [
+     {
+      "id": "buyer_acquisition",
+      "name": "Buyer acquisition",
+      "status": "partly measured",
+      "features": [
+       "A referral credit for renters who bring a friend"
+      ],
+      "events": [
+       {
+        "name": "buyer_signed_up",
+        "status": "logged",
+        "match": "Guest Signed Up",
+        "match_kind": "exact",
+        "count": 2310.0
+       },
+       {
+        "name": "app_installed",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     },
+     {
+      "id": "discovery",
+      "name": "Search and discovery",
+      "status": "measured",
+      "features": [
+       "Map search with harbour filters and saved boats"
+      ],
+      "events": [
+       {
+        "name": "search_performed",
+        "status": "logged",
+        "match": "Search Performed",
+        "match_kind": "exact",
+        "count": 40210.0
+       },
+       {
+        "name": "listing_viewed",
+        "status": "logged",
+        "match": "Boat Viewed",
+        "match_kind": "exact",
+        "count": 61900.0
+       }
+      ]
+     },
+     {
+      "id": "intent",
+      "name": "Purchase intent",
+      "status": "partly measured",
+      "features": [],
+      "events": [
+       {
+        "name": "listing_saved",
+        "status": "logged",
+        "match": "Favorite Added",
+        "match_kind": "exact",
+        "count": 5120.0
+       },
+       {
+        "name": "seller_contacted",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "active_listings",
+    "name": "Active listings",
+    "definition": "Listings that are bookable this week",
+    "status": "partly measured",
+    "logged": 3,
+    "leaves": 5,
+    "drivers": [
+     {
+      "id": "seller_onboarding",
+      "name": "Seller onboarding",
+      "status": "partly measured",
+      "features": [
+       "Instant book for verified hosts so renters skip the wait for acceptance",
+       "Identity verification and a damage deposit held in escrow to build trust on both sides"
+      ],
+      "events": [
+       {
+        "name": "seller_signed_up",
+        "status": "logged",
+        "match": "Host Signed Up",
+        "match_kind": "exact",
+        "count": 140.0
+       },
+       {
+        "name": "seller_verified",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     },
+     {
+      "id": "listing_creation",
+      "name": "Listing creation",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "listing_created",
+        "status": "logged",
+        "match": "Listing Published",
+        "match_kind": "exact",
+        "count": 96.0
+       },
+       {
+        "name": "listing_updated",
+        "status": "logged",
+        "match": "Listing Edited",
+        "match_kind": "exact",
+        "count": 410.0
+       }
+      ]
+     },
+     {
+      "id": "availability",
+      "name": "Availability",
+      "status": "unmeasurable",
+      "features": [
+       "Host calendar sync with Google Calendar to keep availability fresh"
+      ],
+      "events": [
+       {
+        "name": "availability_updated",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "match_rate",
+    "name": "Match rate",
+    "definition": "Share of buyer requests that turn into a paid booking",
+    "status": "partly measured",
+    "logged": 4,
+    "leaves": 5,
+    "drivers": [
+     {
+      "id": "request",
+      "name": "Requests and checkout",
+      "status": "partly measured",
+      "features": [],
+      "events": [
+       {
+        "name": "checkout_started",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       },
+       {
+        "name": "booking_requested",
+        "status": "logged",
+        "match": "Booking Requested",
+        "match_kind": "exact",
+        "count": 1880.0
+       }
+      ]
+     },
+     {
+      "id": "acceptance",
+      "name": "Seller acceptance",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "booking_accepted",
+        "status": "logged",
+        "match": "Booking Accepted",
+        "match_kind": "exact",
+        "count": 1210.0
+       },
+       {
+        "name": "booking_declined",
+        "status": "logged",
+        "match": "Booking Declined",
+        "match_kind": "exact",
+        "count": 402.0
+       }
+      ]
+     },
+     {
+      "id": "payment",
+      "name": "Payment",
+      "status": "measured",
+      "features": [],
+      "events": [
+       {
+        "name": "payment_completed",
+        "status": "logged",
+        "match": "Payment Succeeded",
+        "match_kind": "exact",
+        "count": 1190.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "transaction_quality",
+    "name": "Transaction quality",
+    "definition": "Completed transactions without disputes, refunds or bad reviews",
+    "status": "partly measured",
+    "logged": 2,
+    "leaves": 3,
+    "drivers": [
+     {
+      "id": "fulfilment",
+      "name": "Fulfilment",
+      "status": "measured",
+      "features": [
+       "Two-way reviews after every trip"
+      ],
+      "events": [
+       {
+        "name": "transaction_completed",
+        "status": "logged",
+        "match": "Trip Completed",
+        "match_kind": "exact",
+        "count": 1104.0
+       }
+      ]
+     },
+     {
+      "id": "trust",
+      "name": "Trust and reviews",
+      "status": "partly measured",
+      "features": [],
+      "events": [
+       {
+        "name": "review_submitted",
+        "status": "logged",
+        "match": "Review Left",
+        "match_kind": "exact",
+        "count": 512.0
+       },
+       {
+        "name": "dispute_opened",
+        "status": "missing",
+        "match": null,
+        "match_kind": null,
+        "count": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "orphans": [
+  {
+   "event": "Map Panned",
+   "count": 90100.0,
+   "suggested_driver": "Search and discovery"
+  },
+  {
+   "event": "Date Picker Opened",
+   "count": 30020.0,
+   "suggested_driver": null
+  },
+  {
+   "event": "Referral Link Copied",
+   "count": 210.0,
+   "suggested_driver": "Buyer acquisition"
+  }
+ ],
+ "features": [
+  {
+   "text": "Instant book for verified hosts so renters skip the wait for acceptance",
+   "driver": "Seller onboarding",
+   "metric": "Active listings"
+  },
+  {
+   "text": "Identity verification and a damage deposit held in escrow to build trust on both sides",
+   "driver": "Seller onboarding",
+   "metric": "Active listings"
+  },
+  {
+   "text": "Map search with harbour filters and saved boats",
+   "driver": "Search and discovery",
+   "metric": "Active buyers"
+  },
+  {
+   "text": "Host calendar sync with Google Calendar to keep availability fresh",
+   "driver": "Availability",
+   "metric": "Active listings"
+  },
+  {
+   "text": "Two-way reviews after every trip",
+   "driver": "Fulfilment",
+   "metric": "Transaction quality"
+  },
+  {
+   "text": "A referral credit for renters who bring a friend",
+   "driver": "Buyer acquisition",
+   "metric": "Active buyers"
+  }
+ ],
+ "advice": [
+  {
+   "title": "Instrument availability",
+   "detail": "Log availability_updated. Until then active listings has no signal from availability."
+  },
+  {
+   "title": "Fill the gaps in half-measured drivers",
+   "detail": "Add app_installed, seller_contacted, seller_verified and 2 more to complete drivers you already track."
+  },
+  {
+   "title": "Connect or retire 3 orphan events",
+   "detail": "They are logged but feed no metric in the tree. Likely homes: Map Panned under Search and discovery; Referral Link Copied under Buyer acquisition."
+  }
+ ],
+ "warnings": [],
+ "badge": {
+  "message": "68% measurable",
+  "url": "https://img.shields.io/badge/metric%20tree-68%25%20measurable-yellow",
+  "markdown": "![metric tree: 68% measurable](https://img.shields.io/badge/metric%20tree-68%25%20measurable-yellow)"
+ },
+ "plate": {
+  "wide": {
+   "w": 1120,
+   "h": 765.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M560 185.8Q557 200.8 560 215.8",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M560 215.8Q563 218.7 560 221.5",
+     "c": "stem",
+     "w": 2.6
+    },
+    {
+     "t": "path",
+     "d": "M560 221.5Q557 347.2 560 473.0",
+     "c": "stem",
+     "w": 4.1
+    },
+    {
+     "t": "path",
+     "d": "M560 473.0Q563 482.7 560 492.3",
+     "c": "stem",
+     "w": 4.8
+    },
+    {
+     "t": "path",
+     "d": "M560 492.3Q557 534.7 560 577.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 560,
+     "y": 187.8,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M560 221.5C506.9 217.5 495.1 195.5 442 187.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 187.5C394.0 187.5 394.0 105.5 346 105.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 105.5C296.5 105.5 305.5 88.5 256 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 88.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M346 105.5C296.5 105.5 305.5 122.5 246.1 122.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M243.1 118.5L249.1 126.5"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 105.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 187.5C394.0 187.5 394.0 182.5 346 182.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 182.5C296.5 182.5 305.5 165.5 256 165.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 165.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 182.5C296.5 182.5 305.5 199.5 256 199.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 199.5,
+     "a": 175,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 182.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 187.5C394.0 187.5 394.0 274.5 346 274.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 274.5C296.5 274.5 305.5 257.5 256 257.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 257.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M346 274.5C296.5 274.5 305.5 291.5 246.1 291.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M243.1 287.5L249.1 295.5"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 274.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 187.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 33.0,
+     "v": "Active buyers",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 51.0,
+     "v": "4 of 6 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 75.0,
+     "v": "Buyer acquisition",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 93.0,
+     "v": "buyer_signed_up",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 109.0,
+     "v": "as Guest Signed Up",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 127.0,
+     "v": "app_installed",
+     "c": "ev-missing",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 152.0,
+     "v": "Search and discovery",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 170.0,
+     "v": "search_performed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 186.0,
+     "v": "as Search Performed",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 204.0,
+     "v": "listing_viewed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 220.0,
+     "v": "as Boat Viewed",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 244.0,
+     "v": "Purchase intent",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 262.0,
+     "v": "listing_saved",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 278.0,
+     "v": "as Favorite Added",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 296.0,
+     "v": "seller_contacted",
+     "c": "ev-missing",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.2,
+     "d": "M560 473.0C506.9 469.0 495.1 447.0 442 439.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M442 439.0C394.0 439.0 394.0 401.5 346 401.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 401.5C296.5 401.5 305.5 401.5 256 401.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 401.5,
+     "a": 180,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 401.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M442 439.0C394.0 439.0 394.0 476.5 346 476.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M346 476.5C296.5 476.5 305.5 459.5 256 459.5"
+    },
+    {
+     "t": "leaf",
+     "x": 256,
+     "y": 459.5,
+     "a": 185,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M346 476.5C296.5 476.5 305.5 493.5 246.1 493.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M243.1 489.5L249.1 497.5"
+    },
+    {
+     "t": "node",
+     "x": 346,
+     "y": 476.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 442,
+     "y": 439.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 346.0,
+     "v": "Transaction quality",
+     "c": "mh",
+     "a": "end",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 364.0,
+     "v": "2 of 3 events logged",
+     "c": "ms",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 388.0,
+     "v": "Fulfilment",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 406.0,
+     "v": "transaction_completed",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 422.0,
+     "v": "as Trip Completed",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 446.0,
+     "v": "Trust and reviews",
+     "c": "dh",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 464.0,
+     "v": "review_submitted",
+     "c": "ev-logged",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 480.0,
+     "v": "as Review Left",
+     "c": "ea",
+     "a": "end",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 226,
+     "y": 498.0,
+     "v": "dispute_opened",
+     "c": "ev-missing",
+     "a": "end",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M560 215.8C613.1 211.8 624.9 189.8 678 181.8"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 181.8C726.0 181.8 726.0 105.5 774 105.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 105.5C823.5 105.5 814.5 88.5 864 88.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 88.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 105.5C823.5 105.5 814.5 122.5 873.9 122.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 118.5L876.9 126.5"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 105.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 181.8C726.0 181.8 726.0 182.5 774 182.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 182.5C823.5 182.5 814.5 165.5 864 165.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 165.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 182.5C823.5 182.5 814.5 199.5 864 199.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 199.5,
+     "a": 5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 182.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M678 181.8C726.0 181.8 726.0 257.5 774 257.5"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 257.5C823.5 257.5 814.5 257.5 873.9 257.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 253.5L876.9 261.5"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 257.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 181.8,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 33.0,
+     "v": "Active listings",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 51.0,
+     "v": "3 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 75.0,
+     "v": "Seller onboarding",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 93.0,
+     "v": "seller_signed_up",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 109.0,
+     "v": "as Host Signed Up",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 127.0,
+     "v": "seller_verified",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 152.0,
+     "v": "Listing creation",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 170.0,
+     "v": "listing_created",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 186.0,
+     "v": "as Listing Published",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 204.0,
+     "v": "listing_updated",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 220.0,
+     "v": "as Listing Edited",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 244.0,
+     "v": "Availability",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 262.0,
+     "v": "availability_updated",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M560 492.3C613.1 488.3 624.9 466.3 678 458.3"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 458.3C726.0 458.3 726.0 377.0 774 377.0"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M774 377.0C823.5 377.0 814.5 367.5 873.9 367.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M870.9 363.5L876.9 371.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 377.0C823.5 377.0 814.5 386.5 864 386.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 386.5,
+     "a": 3,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 377.0,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M678 458.3C726.0 458.3 726.0 461.5 774 461.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 461.5C823.5 461.5 814.5 444.5 864 444.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 444.5,
+     "a": -5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 461.5C823.5 461.5 814.5 478.5 864 478.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 478.5,
+     "a": 5,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 461.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M678 458.3C726.0 458.3 726.0 536.5 774 536.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M774 536.5C823.5 536.5 814.5 536.5 864 536.5"
+    },
+    {
+     "t": "leaf",
+     "x": 864,
+     "y": 536.5,
+     "a": 0,
+     "k": 1.0,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 774,
+     "y": 536.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 678,
+     "y": 458.3,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 312.0,
+     "v": "Match rate",
+     "c": "mh",
+     "a": "start",
+     "z": 17
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 330.0,
+     "v": "4 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 354.0,
+     "v": "Requests and checkout",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 372.0,
+     "v": "checkout_started",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 391.0,
+     "v": "booking_requested",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 407.0,
+     "v": "as Booking Requested",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 431.0,
+     "v": "Seller acceptance",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 449.0,
+     "v": "booking_accepted",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 465.0,
+     "v": "as Booking Accepted",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 483.0,
+     "v": "booking_declined",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 499.0,
+     "v": "as Booking Declined",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 523.0,
+     "v": "Payment",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 541.0,
+     "v": "payment_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 894,
+     "y": 557.0,
+     "v": "as Payment Succeeded",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 538,
+     "y": 551.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 603.0,
+     "y": 480.3,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 577.0C556 591.0 544.4 600.0 534 610.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 577.0C564 591.0 594.8 605.0 618 615.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M560 577.0C556 591.0 507.2 599.0 472 609.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 577.0C564 591.0 584.0 603.0 600 613.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M560 577.0C556 591.0 518.0 607.0 490 617.0"
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 649.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 679.0,
+     "v": "Weekly completed rentals",
+     "c": "ns",
+     "a": "middle",
+     "z": 26
+    },
+    {
+     "t": "text",
+     "x": 560,
+     "y": 701.0,
+     "v": "Transactions between a buyer and a seller that complete withou…",
+     "c": "nsd",
+     "a": "middle",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 848,
+     "y": 631.0,
+     "w": 264,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 653.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 672.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 672.0,
+     "v": "Moorings",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 689.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 689.0,
+     "v": "Marketplace",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 706.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 706.0,
+     "v": "13 of 19 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 860,
+     "y": 723.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 930.2,
+     "y": 723.0,
+     "v": "MT-474C",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 651.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 655.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 8,
+     "y": 673.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 677.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M8 695.0H20"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M17 691.0L23 699.0"
+    },
+    {
+     "t": "text",
+     "x": 36,
+     "y": 699.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    }
+   ]
+  },
+  "narrow": {
+   "w": 360,
+   "h": 1484.0,
+   "items": [
+    {
+     "t": "path",
+     "d": "M22 214.5Q19 229.5 22 244.5",
+     "c": "stem",
+     "w": 1.4
+    },
+    {
+     "t": "path",
+     "d": "M22 244.5Q25 396.7 22 548.8",
+     "c": "stem",
+     "w": 2.9
+    },
+    {
+     "t": "path",
+     "d": "M22 548.8Q19 685.6 22 822.3",
+     "c": "stem",
+     "w": 4.1
+    },
+    {
+     "t": "path",
+     "d": "M22 822.3Q25 951.2 22 1080.0",
+     "c": "stem",
+     "w": 5.3
+    },
+    {
+     "t": "path",
+     "d": "M22 1080.0Q19 1103.0 22 1126.0",
+     "c": "stem",
+     "w": 6.0
+    },
+    {
+     "t": "leaf",
+     "x": 22,
+     "y": 216.5,
+     "a": -90,
+     "k": 0.55,
+     "s": "bud"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.6,
+     "d": "M22 244.5C42.7 240.5 47.3 218.5 68 210.5"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 210.5C95.0 210.5 95.0 128.5 122 128.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 128.5C147.3 128.5 142.7 111.5 168 111.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 111.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 128.5C147.3 128.5 142.7 145.5 176.1 145.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 141.5L179.1 149.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 128.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 210.5C95.0 210.5 95.0 205.5 122 205.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 205.5C147.3 205.5 142.7 188.5 168 188.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 188.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 205.5C147.3 205.5 142.7 222.5 168 222.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 222.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 205.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 210.5C95.0 210.5 95.0 297.5 122 297.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 297.5C147.3 297.5 142.7 280.5 168 280.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 280.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 297.5C147.3 297.5 142.7 314.5 176.1 314.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 310.5L179.1 318.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 297.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 210.5,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 56.0,
+     "v": "Active buyers",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 74.0,
+     "v": "4 of 6 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 98.0,
+     "v": "Buyer acquisition",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 116.0,
+     "v": "buyer_signed_up",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 132.0,
+     "v": "as Guest Signed Up",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 150.0,
+     "v": "app_installed",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 175.0,
+     "v": "Search and discovery",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 193.0,
+     "v": "search_performed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 209.0,
+     "v": "as Search Performed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 227.0,
+     "v": "listing_viewed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 243.0,
+     "v": "as Boat Viewed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 267.0,
+     "v": "Purchase intent",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 285.0,
+     "v": "listing_saved",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 301.0,
+     "v": "as Favorite Added",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 319.0,
+     "v": "seller_contacted",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M22 548.8C42.7 544.8 47.3 522.8 68 514.8"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 514.8C95.0 514.8 95.0 438.5 122 438.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 438.5C147.3 438.5 142.7 421.5 168 421.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 421.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 438.5C147.3 438.5 142.7 455.5 176.1 455.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 451.5L179.1 459.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 438.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 514.8C95.0 514.8 95.0 515.5 122 515.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 515.5C147.3 515.5 142.7 498.5 168 498.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 498.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 515.5C147.3 515.5 142.7 532.5 168 532.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 532.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 515.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 514.8C95.0 514.8 95.0 590.5 122 590.5"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 590.5C147.3 590.5 142.7 590.5 176.1 590.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 586.5L179.1 594.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 590.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 514.8,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 366.0,
+     "v": "Active listings",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 384.0,
+     "v": "3 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 408.0,
+     "v": "Seller onboarding",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 426.0,
+     "v": "seller_signed_up",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 442.0,
+     "v": "as Host Signed Up",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 460.0,
+     "v": "seller_verified",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 485.0,
+     "v": "Listing creation",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 503.0,
+     "v": "listing_created",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 519.0,
+     "v": "as Listing Published",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 537.0,
+     "v": "listing_updated",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 553.0,
+     "v": "as Listing Edited",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 577.0,
+     "v": "Availability",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 595.0,
+     "v": "availability_updated",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.4,
+     "d": "M22 822.3C42.7 818.3 47.3 796.3 68 788.3"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 788.3C95.0 788.3 95.0 707.0 122 707.0"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 707.0C147.3 707.0 142.7 697.5 176.1 697.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 693.5L179.1 701.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 707.0C147.3 707.0 142.7 716.5 168 716.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 716.5,
+     "a": 6,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 707.0,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 788.3C95.0 788.3 95.0 791.5 122 791.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 791.5C147.3 791.5 142.7 774.5 168 774.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 774.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 791.5C147.3 791.5 142.7 808.5 168 808.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 808.5,
+     "a": 10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 791.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 788.3C95.0 788.3 95.0 866.5 122 866.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 866.5C147.3 866.5 142.7 866.5 168 866.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 866.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 866.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 788.3,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 642.0,
+     "v": "Match rate",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 660.0,
+     "v": "4 of 5 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 684.0,
+     "v": "Requests and checkout",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 702.0,
+     "v": "checkout_started",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 721.0,
+     "v": "booking_requested",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 737.0,
+     "v": "as Booking Requested",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 761.0,
+     "v": "Seller acceptance",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 779.0,
+     "v": "booking_accepted",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 795.0,
+     "v": "as Booking Accepted",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 813.0,
+     "v": "booking_declined",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 829.0,
+     "v": "as Booking Declined",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 853.0,
+     "v": "Payment",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 871.0,
+     "v": "payment_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 887.0,
+     "v": "as Payment Succeeded",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 2.2,
+     "d": "M22 1080.0C42.7 1076.0 47.3 1054.0 68 1046.0"
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.4,
+     "d": "M68 1046.0C95.0 1046.0 95.0 1008.5 122 1008.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 1008.5C147.3 1008.5 142.7 1008.5 168 1008.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 1008.5,
+     "a": 0,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 1008.5,
+     "r": 2.2
+    },
+    {
+     "t": "path",
+     "c": "branch",
+     "w": 1.6,
+     "d": "M68 1046.0C95.0 1046.0 95.0 1083.5 122 1083.5"
+    },
+    {
+     "t": "path",
+     "c": "petiole",
+     "w": 1,
+     "d": "M122 1083.5C147.3 1083.5 142.7 1066.5 168 1066.5"
+    },
+    {
+     "t": "leaf",
+     "x": 168,
+     "y": 1066.5,
+     "a": -10,
+     "k": 0.82,
+     "s": "logged"
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M122 1083.5C147.3 1083.5 142.7 1100.5 176.1 1100.5"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M173.1 1096.5L179.1 1104.5"
+    },
+    {
+     "t": "node",
+     "x": 122,
+     "y": 1083.5,
+     "r": 2.2
+    },
+    {
+     "t": "node",
+     "x": 68,
+     "y": 1046.0,
+     "r": 3.2
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 933.0,
+     "v": "Transaction",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 953.0,
+     "v": "quality",
+     "c": "mh",
+     "a": "start",
+     "z": 16
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 971.0,
+     "v": "2 of 3 events logged",
+     "c": "ms",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 995.0,
+     "v": "Fulfilment",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 1013.0,
+     "v": "transaction_completed",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 1029.0,
+     "v": "as Trip Completed",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 1053.0,
+     "v": "Trust and reviews",
+     "c": "dh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 1071.0,
+     "v": "review_submitted",
+     "c": "ev-logged",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 1087.0,
+     "v": "as Review Left",
+     "c": "ea",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 192,
+     "y": 1105.0,
+     "v": "dispute_opened",
+     "c": "ev-missing",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 0,
+     "y": 1100.0,
+     "w": 44,
+     "h": 12,
+     "a": -4
+    },
+    {
+     "t": "rect",
+     "c": "tape",
+     "x": 29.0,
+     "y": 1068.0,
+     "w": 32,
+     "h": 11,
+     "a": 18
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 1126.0C18 1140.0 17.7 1149.0 14.8 1159.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 1126.0C26 1140.0 43.6 1154.0 58 1164.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 1.4,
+     "d": "M22 1126.0C18 1140.0 9.5 1148.0 1.2 1158.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 1126.0C26 1140.0 38.8 1152.0 50 1162.0"
+    },
+    {
+     "t": "path",
+     "c": "root",
+     "w": 0.9,
+     "d": "M22 1126.0C18 1140.0 11.4 1156.0 4.4 1166.0"
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1192.0,
+     "v": "North star",
+     "c": "nsl",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1218.0,
+     "v": "Weekly completed rentals",
+     "c": "ns",
+     "a": "start",
+     "z": 22
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1240.0,
+     "v": "Transactions between a buyer and a seller that",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 1258.0,
+     "v": "complete without a dispute in a week",
+     "c": "nsd",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 1294.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "logged"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1298.5,
+     "v": "Logged event",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "leaf",
+     "x": 4,
+     "y": 1316.0,
+     "a": 0,
+     "k": 0.8,
+     "s": "silent"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1320.5,
+     "v": "In the schema, never fired",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "path",
+     "c": "twig",
+     "w": 1,
+     "d": "M4 1338.0H16"
+    },
+    {
+     "t": "path",
+     "c": "cut",
+     "w": 1.6,
+     "d": "M13 1334.0L19 1342.0"
+    },
+    {
+     "t": "text",
+     "x": 32,
+     "y": 1342.5,
+     "v": "Not logged: bare stalk",
+     "c": "kt",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "rect",
+     "c": "label",
+     "x": 4,
+     "y": 1360.0,
+     "w": 352,
+     "h": 102,
+     "a": 0
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1382.0,
+     "v": "metric-tree herbarium",
+     "c": "lh",
+     "a": "start",
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1401.0,
+     "v": "Specimen",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1401.0,
+     "v": "Moorings",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1418.0,
+     "v": "Model",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1418.0,
+     "v": "Marketplace",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1435.0,
+     "v": "Leaves",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1435.0,
+     "v": "13 of 19 logged",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 16,
+     "y": 1452.0,
+     "v": "Sheet",
+     "c": "lk",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    },
+    {
+     "t": "text",
+     "x": 86.2,
+     "y": 1452.0,
+     "v": "MT-474C",
+     "c": "lv",
+     "a": "start",
+     "m": 1,
+     "z": 13
+    }
+   ]
+  }
+ }
+}

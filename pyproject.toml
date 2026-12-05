@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "metric-tree"
+version = "0.1.0"
+description = "North-star decomposition for PMs: a product description and an event schema in, a metric tree (north star, input metrics, drivers, events) out, with every unmeasurable leaf flagged."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yashkkapilesh" }]
+keywords = ["metric-tree", "north-star", "product-management", "analytics", "tracking-plan", "kpi", "mermaid", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  ]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/yashkkapilesh/metric-tree"
+Issues = "https://github.com/yashkkapilesh/metric-tree/issues"
+Changelog = "https://github.com/yashkkapilesh/metric-tree/blob/main/CHANGELOG.md"
+
+[project.scripts]
+metric-tree = "metric_tree.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/metric_tree"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "web", "skill", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"src/metric_tree/report/card.py" = ["E501"]
+"src/metric_tree/report/html.py" = ["E501"]
+"src/metric_tree/layout.py" = ["E501"]
+"src/metric_tree/report/common.py" = ["E501"]
+"src/metric_tree/load.py" = ["E501"]
+"src/metric_tree/text.py" = ["E501"]
+"src/metric_tree/engine.py" = ["E501"]
+"src/metric_tree/cli.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["metric_tree"]
+known-local-folder = ["helpers"]

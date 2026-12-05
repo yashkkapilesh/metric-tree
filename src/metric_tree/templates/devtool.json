@@ -1,0 +1,233 @@
+{
+ "id": "devtool",
+ "name": "Developer tool",
+ "order": 5,
+ "keywords": {
+  "developer": 3,
+  "developers": 3,
+  "api": 3,
+  "sdk": 3,
+  "cli": 2,
+  "webhook": 2,
+  "webhooks": 2,
+  "endpoint": 2,
+  "integration": 1,
+  "docs": 2,
+  "documentation": 2,
+  "open source": 2,
+  "github": 1,
+  "deploy": 2,
+  "request": 1,
+  "requests": 1,
+  "latency": 2,
+  "usage-based": 3,
+  "token": 1,
+  "devtool": 4
+ },
+ "north_star": {
+  "id": "weekly_active_integrations",
+  "name": "Weekly active integrations",
+  "definition": "Projects that make a successful production API call in the last 7 days",
+  "formula": "activated projects x share still calling the API, grown by team and paid usage"
+ },
+ "metrics": [
+  {
+   "id": "activated_projects",
+   "name": "Activated projects",
+   "definition": "Projects that make a first successful call within 7 days of sign-up",
+   "drivers": [
+    {
+     "id": "signup",
+     "name": "Developer sign-ups",
+     "keywords": [
+      "signup",
+      "account",
+      "github",
+      "docs",
+      "quickstart"
+     ],
+     "events": [
+      {
+       "name": "signup_completed",
+       "aliases": [
+        "sign_up",
+        "account_created",
+        "user_signed_up"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "first_call",
+     "name": "Time to first call",
+     "keywords": [
+      "key",
+      "token",
+      "first",
+      "quickstart",
+      "sdk",
+      "install",
+      "hello"
+     ],
+     "events": [
+      {
+       "name": "api_key_created",
+       "aliases": [
+        "key_created",
+        "token_created"
+       ]
+      },
+      {
+       "name": "sdk_installed",
+       "aliases": [
+        "package_installed",
+        "cli_installed"
+       ]
+      },
+      {
+       "name": "first_api_call",
+       "aliases": [
+        "first_request_succeeded",
+        "first_call"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "usage_depth",
+   "name": "Production usage",
+   "definition": "Successful calls per active project per week",
+   "drivers": [
+    {
+     "id": "calls",
+     "name": "API reliability",
+     "keywords": [
+      "call",
+      "request",
+      "error",
+      "latency",
+      "retry",
+      "reliability",
+      "uptime"
+     ],
+     "events": [
+      {
+       "name": "api_call_succeeded",
+       "aliases": [
+        "request_succeeded",
+        "api_request"
+       ]
+      },
+      {
+       "name": "api_call_failed",
+       "aliases": [
+        "request_failed",
+        "api_error"
+       ]
+      }
+     ],
+     "definition": ""
+    },
+    {
+     "id": "breadth",
+     "name": "Feature breadth",
+     "keywords": [
+      "webhook",
+      "event",
+      "environment",
+      "production",
+      "deploy",
+      "endpoint"
+     ],
+     "events": [
+      {
+       "name": "webhook_configured",
+       "aliases": [
+        "webhook_created",
+        "endpoint_created"
+       ]
+      },
+      {
+       "name": "production_enabled",
+       "aliases": [
+        "environment_created",
+        "deploy_completed"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "team_adoption",
+   "name": "Team adoption",
+   "definition": "Projects with two or more developers",
+   "drivers": [
+    {
+     "id": "team",
+     "name": "Teammates",
+     "keywords": [
+      "team",
+      "teammate",
+      "invite",
+      "org",
+      "organization",
+      "member"
+     ],
+     "events": [
+      {
+       "name": "teammate_invited",
+       "aliases": [
+        "member_invited",
+        "user_invited"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  },
+  {
+   "id": "paid_usage",
+   "name": "Paid usage",
+   "definition": "Projects on a paid plan or over the free tier",
+   "drivers": [
+    {
+     "id": "limits",
+     "name": "Plan limits",
+     "keywords": [
+      "limit",
+      "quota",
+      "upgrade",
+      "plan",
+      "billing",
+      "usage",
+      "pricing"
+     ],
+     "events": [
+      {
+       "name": "usage_limit_reached",
+       "aliases": [
+        "quota_exceeded",
+        "rate_limited"
+       ]
+      },
+      {
+       "name": "plan_upgraded",
+       "aliases": [
+        "upgrade_completed",
+        "subscription_started"
+       ]
+      }
+     ],
+     "definition": ""
+    }
+   ]
+  }
+ ]
+}

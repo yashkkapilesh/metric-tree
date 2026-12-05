@@ -1,0 +1,19 @@
+[
+  {"event": "app_first_open", "count": 18200},
+  {"event": "account_created", "count": 9100},
+  {"event": "paywall_shown", "count": 15400},
+  {"event": "free_trial_started", "count": 2300},
+  {"event": "subscription_purchased", "count": 980},
+  {"event": "lesson_started", "count": 210400},
+  {"event": "lesson_completed", "count": 171900},
+  {"event": "streak_extended", "count": 98200},
+  {"event": "push_opened", "count": 12400},
+  {"event": "subscription_renewed", "count": 3020},
+  {"event": "trial_converted", "count": 870},
+  {"event": "subscription_cancelled", "count": 640},
+  {"event": "payment_failed", "count": 0},
+  {"event": "referral_sent", "count": 1250},
+  {"event": "referral_redeemed", "count": 190},
+  {"event": "settings_opened", "count": 7300},
+  {"event": "voice_exercise_skipped", "count": 22100}
+]

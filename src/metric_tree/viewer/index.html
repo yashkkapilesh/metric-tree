@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="metric-tree viewer: explore north-star metric trees offline in your browser.">
+<title>metric-tree viewer</title>
+<style>/*FONTS*/
+/*STYLE*/</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="bar">
+      <b class="mark">metric-tree</b>
+      <span class="privacy">Runs in your browser. Nothing is uploaded. <button type="button" class="link" id="theme">Dark mode</button></span>
+    </div>
+    <div class="examples" role="group" aria-label="Bundled examples" id="examples"></div>
+    <div class="lede">
+      <div class="text">
+        <p class="status" id="status" role="status"></p>
+        <h1 id="title">Loading</h1>
+        <p class="context" id="context"></p>
+      </div>
+      <dl class="figs" id="figs"></dl>
+    </div>
+    <figure class="specimen" id="specimen"><div id="plate"></div><figcaption id="caption"></figcaption></figure>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="open-h">
+    <h2 id="open-h">Open your own tree</h2>
+    <p class="lead-in">Run <code>metric-tree product.md --events events.csv -f json -o tree.json</code>, then open the JSON here or drop it on this box.</p>
+    <div class="drop" id="drop">
+      <label class="btn primary">Open tree JSON<input type="file" id="file" accept=".json,application/json"></label>
+      <button type="button" class="btn" id="svg">Download the plate (SVG)</button>
+      <p class="hint" id="file-note">Or drop the file here.</p>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+  <section aria-labelledby="leaves-h">
+    <h2 id="leaves-h">Leaves</h2>
+    <div class="filters" role="group" aria-label="Filter leaves">
+      <button type="button" class="chip" aria-pressed="true" data-f="all">All</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="missing">Not logged</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="silent">Never fired</button>
+      <button type="button" class="chip" aria-pressed="false" data-f="logged">Logged</button>
+    </div>
+    <div class="scroll"><table id="leaves"></table></div>
+    <p class="empty" id="empty" hidden>No leaves in this group.</p>
+  </section>
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">What to log next</h2>
+    <ul class="advice" id="advice"></ul>
+  </section>
+</main>
+<footer class="wrap">
+  <p class="lockup"><b>metric-tree</b><span>Part of the PM tools family</span><a href="https://github.com/yashkkapilesh/metric-tree">github.com/yashkkapilesh/metric-tree</a></p>
+  <p class="small">The same pictures as the command line, drawn locally from its JSON.</p>
+</footer>
+<script>/*EXAMPLES*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

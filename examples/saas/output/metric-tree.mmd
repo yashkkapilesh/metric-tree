@@ -1,0 +1,39 @@
+flowchart TD
+  ns(["Weekly active teams"])
+  ns --> m0["New activated teams"]
+  m0 --> m0d0("Trial sign-ups")
+  m0d0 --> m0d0e0["signup_completed"]:::logged
+  m0d0 --> m0d0e1["trial_started"]:::logged
+  m0 --> m0d1("Onboarding completion")
+  m0d1 --> m0d1e0["onboarding_completed"]:::logged
+  m0d1 --> m0d1e1["first_project_created"]:::logged
+  m0 --> m0d2("Teammate invites")
+  m0d2 --> m0d2e0["teammate_invited"]:::logged
+  m0d2 --> m0d2e1["invite_accepted"]:::missing
+  ns --> m1["Retained teams"]
+  m1 --> m1d0("Core workflow habit")
+  m1d0 --> m1d0e0["session_started"]:::logged
+  m1d0 --> m1d0e1["task_completed"]:::logged
+  m1 --> m1d1("Collaboration depth")
+  m1d1 --> m1d1e0["comment_added"]:::logged
+  m1d1 --> m1d1e1["item_shared"]:::missing
+  m1 --> m1d2("Integrations connected")
+  m1d2 --> m1d2e0["integration_connected"]:::missing
+  ns --> m2["Expanded accounts"]
+  m2 --> m2d0("Paid conversion")
+  m2d0 --> m2d0e0["subscription_started"]:::logged
+  m2d0 --> m2d0e1["checkout_completed"]:::missing
+  m2 --> m2d1("Seat and plan expansion")
+  m2d1 --> m2d1e0["seat_added"]:::missing
+  m2d1 --> m2d1e1["plan_upgraded"]:::silent
+  ns --> m3["Churned teams"]
+  m3 --> m3d0("Cancellations")
+  m3d0 --> m3d0e0["subscription_cancelled"]:::logged
+  m3d0 --> m3d0e1["plan_downgraded"]:::missing
+  m3 --> m3d1("Support friction")
+  m3d1 --> m3d1e0["support_ticket_created"]:::logged
+  m3d1 --> m3d1e1["error_shown"]:::missing
+  classDef logged fill:#6E4A2A,color:#ffffff,stroke:#5B3A1E
+  classDef silent fill:#FBF8F2,color:#555555,stroke:#5B3A1E
+  classDef missing fill:#FFFFFF,color:#B3261E,stroke:#B3261E,stroke-dasharray:4 3
+  classDef unchecked fill:#FBF8F2,color:#111111,stroke:#5B3A1E,stroke-dasharray:3 2

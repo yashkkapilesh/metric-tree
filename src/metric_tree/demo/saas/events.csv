@@ -1,0 +1,21 @@
+Event Name,Volume (30 days),Description
+Sign Up,4120,User completes the sign-up form
+Trial Started,3890,Workspace trial begins
+Onboarding Completed,1310,Checklist finished
+Board Created,2760,User creates a board
+Invite Sent,2210,Teammate invite sent
+Session Started,88410,App opened
+Task Completed,51200,Card moved to done
+Comment Added,17630,Comment posted on a card
+Subscription Started,402,Trial converted to paid
+Plan Upgraded,0,Moved to a higher tier
+Subscription Cancelled,61,Cancelled at end of period
+Ticket Created,940,Support ticket from the help widget
+Card Created,61900,
+Card Moved,140200,
+Filter Applied,22010,
+Theme Toggled,3100,
+Export Clicked,880,
+Digest Opened,9400,
+Sprint Started,4210,
+Search Performed,15800,

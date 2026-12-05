@@ -1,0 +1,57 @@
+metric-tree  product.md + events.json  (Consumer subscription)
+
+Weekly engaged subscribers is 93% measurable
+14 of 15 events in the Consumer subscription tree are logged. 1 event is in the
+schema but never fired. 2 logged events feed no metric.
+
+        93%  of leaves logged
+          1  events missing or silent
+     0 of 7  drivers with no signal
+          2  logged events that feed no metric
+
+Weekly engaged subscribers  (north star)
+├─ New subscribers                                                           5/5
+│  ├─ Installs and sign-ups
+│  │  · app_installed                                                     logged
+│  │  · signup_completed                                                  logged
+│  └─ Paywall conversion
+│     · paywall_viewed                                                    logged
+│     · trial_started                                                     logged
+│     · subscription_started                                              logged
+├─ Weekly sessions per subscriber                                            4/4
+│  ├─ Content completion
+│  │  · lesson_started                                                    logged
+│  │  · lesson_completed                                                  logged
+│  └─ Habit loops
+│     · streak_extended                                                   logged
+│     · reminder_opened                                                   logged
+├─ Renewal rate                                                              3/4
+│  ├─ Renewals
+│  │  · subscription_renewed                                              logged
+│  │  · trial_converted                                                   logged
+│  └─ Cancellations and billing
+│     · subscription_cancelled                                            logged
+│     · payment_failed                                               never fired
+└─ Referred subscribers                                                      2/2
+   └─ Sharing and referrals
+      · referral_sent                                                     logged
+      · referral_redeemed                                                 logged
+
+Logged events that feed no metric (2)
+  voice_exercise_skipped, settings_opened
+
+Features
+  Streak freeze so a missed day does not break …  Habit loops
+  Smarter push reminders timed to when each lea…  Habit loops
+  A new paywall with an annual plan first         Paywall conversion
+  Family plan that lets one subscriber gift up …  Sharing and referrals
+  Offline lessons for commuters                   Content completion
+  Leaderboards with friends                       Sharing and referrals
+
+What to log next
+  1. Check why 1 event never fires.
+     payment_failed is in the schema with zero volume. Either the tracking call
+     is broken or the feature is unused.
+  2. Connect or retire 2 orphan events.
+     They are logged but feed no metric in the tree. Likely homes:
+     voice_exercise_skipped under Content completion.
