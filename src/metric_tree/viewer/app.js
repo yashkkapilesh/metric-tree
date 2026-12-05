@@ -126,6 +126,20 @@
     show(r, "Example: " + r.product + ", " + r.model.name + " (" + r.sources.join(" and ") + ")");
   }
 
+  // Validate the nested structures used by the renderer before replacing a valid view.
+  function validReport(r) {
+    function object(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+    function items(v) { return Array.isArray(v) && v.every(object); }
+    function plate(v) {
+      return object(v) && Number.isFinite(v.w) && v.w > 0 && Number.isFinite(v.h) && v.h > 0 && items(v.items);
+    }
+    return object(r) && r.tool === "metric-tree" && object(r.tree) &&
+      items(r.tree.metrics) && r.tree.metrics.every(function (m) {
+        return items(m.drivers) && m.drivers.every(function (d) { return items(d.events); });
+      }) && object(r.summary) && object(r.plate) && plate(r.plate.wide) && plate(r.plate.narrow) &&
+      (r.advice === undefined || items(r.advice));
+  }
+
   function openFile(file) {
     $("error").hidden = true;
     if (!file) return;
@@ -134,8 +148,8 @@
     rd.onload = function () {
       var r;
       try { r = JSON.parse(String(rd.result)); } catch (e) { return fail("That file is not valid JSON."); }
-      if (!r || r.tool !== "metric-tree" || !r.tree || !r.plate || !r.summary) {
-        return fail("This JSON was not written by metric-tree. Create one with: metric-tree product.md -f json -o tree.json");
+      if (!validReport(r)) {
+        return fail("This is not a valid metric-tree report. Create one with: metric-tree product.md -f json -o tree.json");
       }
       Array.prototype.forEach.call($("examples").children, function (b) { b.setAttribute("aria-pressed", "false"); });
       show(r, "Your file: " + file.name);

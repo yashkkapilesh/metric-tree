@@ -1,0 +1,18 @@
+{
+  "id": "metric-tree",
+  "title": "Metric Tree",
+  "category": "metrics-experimentation",
+  "summary": "Connect your north star to the events you log.",
+  "useCase": "Build a north-star metric tree from a product description and check its leaves against an event schema and observed events.",
+  "output": "A north-star decomposition, measurable/missing event status, recommended instrumentation, Mermaid, HTML/SVG reports and an offline JSON viewer.",
+  "platform": "Python CLI + browser viewer",
+  "type": "tool",
+  "rank": -57,
+  "helpers": [],
+  "image": "assets/tools/metric-tree-900.webp",
+  "imageAlt": "Conceptual editorial cover for Metric Tree.",
+  "repository": "https://github.com/yashkkapilesh/metric-tree",
+  "download": "downloads/tools/metric-tree-source.zip",
+  "page": "resources/metric-tree.html",
+  "launch": "tools/github/metric-tree/app/"
+}
